@@ -3,6 +3,7 @@
 #include "catch2/catch_all.hpp"
 #include "test_common.hpp"
 #include <string>
+#include <unordered_set>
 
 // NOLINTBEGIN
 template <>

@@ -6,6 +6,7 @@
 #include "test_common.hpp"
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 
 // NOLINTBEGIN
 struct link_traits_1

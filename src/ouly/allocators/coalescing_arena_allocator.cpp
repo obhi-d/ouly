@@ -8,9 +8,19 @@
 namespace ouly
 {
 
-coalescing_arena_allocator::coalescing_arena_allocator() = default;
+coalescing_arena_allocator::coalescing_arena_allocator() : arena_pool_(1) {}
 
-coalescing_arena_allocator::coalescing_arena_allocator(size_type arena_size) : arena_size_(arena_size) {}
+coalescing_arena_allocator::coalescing_arena_allocator(size_type arena_size) : arena_pool_(1), arena_size_(arena_size)
+{}
+
+coalescing_arena_allocator::coalescing_arena_allocator(coalescing_arena_allocator const& other)     = default;
+coalescing_arena_allocator::coalescing_arena_allocator(coalescing_arena_allocator&& other) noexcept = default;
+coalescing_arena_allocator::~coalescing_arena_allocator() noexcept                                  = default;
+
+auto coalescing_arena_allocator::operator=(coalescing_arena_allocator const& other)
+ -> coalescing_arena_allocator& = default;
+auto coalescing_arena_allocator::operator=(coalescing_arena_allocator&& other) noexcept
+ -> coalescing_arena_allocator& = default;
 
 void coalescing_arena_allocator::set_arena_size(size_type size) noexcept
 {

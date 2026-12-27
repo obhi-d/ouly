@@ -7,7 +7,7 @@
 #include <sstream>
 #include <string_view>
 #include <unordered_map>
-#include <unordered_set>
+#include <utility>
 
 namespace ouly::detail
 {
@@ -99,7 +99,7 @@ struct memory_tracker_impl
       ignore_first_ = i_data;
       return;
     }
-    pointer_map_.emplace(i_data, std::make_pair(i_size, std::cref(*regions_.emplace(backtrace()).first)));
+    pointer_map_.emplace(i_data, std::make_pair(i_size, std::cref(regions_.try_emplace(backtrace()).first->first)));
     memory_counter_ += i_size;
   }
 
@@ -141,7 +141,8 @@ struct memory_tracker_impl
   }
 
   std::unordered_map<void*, std::pair<std::size_t, std::reference_wrapper<const backtrace>>> pointer_map_;
-  std::unordered_set<backtrace, hasher>                                                      regions_;
+  // A set, but <unordered_set> would be another costly header in every file that includes an allocator
+  std::unordered_map<backtrace, char, hasher> regions_;
 
   static auto get_instance() -> memory_tracker_impl<TagArg, DebugTracer>&
   {

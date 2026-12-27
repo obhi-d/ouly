@@ -4,9 +4,12 @@
 #include "ouly/allocators/config.hpp"
 #include "ouly/reflection/type_name.hpp"
 #include "ouly/utility/common.hpp"
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cstdint>
+#include <string>
+#include <string_view>
 
 namespace ouly::detail
 {
@@ -96,6 +99,20 @@ struct timer_t
   uint64_t elapsed_time_ = 0;
 };
 
+struct statistics_report
+{
+  std::uint32_t arenas_allocated_   = 0;
+  std::uint64_t peak_allocation_    = 0;
+  std::uint64_t allocation_         = 0;
+  std::uint64_t allocation_count_   = 0;
+  std::uint64_t deallocation_count_ = 0;
+  std::uint64_t allocation_time_    = 0;
+  std::uint64_t deallocation_time_  = 0;
+};
+
+[[nodiscard]] OULY_API auto print_statistics(statistics_report const& report, std::string_view tag_name,
+                                             std::string_view base_statistics) -> std::string;
+
 template <typename Tag, typename Base, ouly::cfg::memory_stat_type = ouly::cfg::memory_stat_type::e_none>
 struct statistics_impl
 {
@@ -170,37 +187,14 @@ struct statistics_impl<TagArg, Base, ouly::cfg::memory_stat_type::e_compute_atom
 
   auto print() -> std::string
   {
-    constexpr uint32_t max_size = 79;
-    std::string        line(max_size, '=');
-    line += "\n";
-    std::stringstream ss;
-    ss << line;
-    ss << "Stats for: " << static_cast<std::string_view>(ouly::type_name<TagArg>()) << "\n";
-    ss << line;
-    ss << "Arenas allocated: " << arenas_allocated_.load() << "\n"
-       << "Peak allocation: " << peak_allocation_.load() << "\n"
-       << "Final allocation: " << allocation_.load() << "\n"
-       << "Total allocation call: " << allocation_count_.load() << "\n"
-       << "Total deallocation call: " << deallocation_count_.load() << "\n"
-       << "Total allocation time: " << allocation_timing_.elapsed_time_count() << " us \n"
-       << "Total deallocation time: " << deallocation_timing_.elapsed_time_count() << " us\n";
-    if (allocation_count_ > 0)
-    {
-      ss << "Avg allocation time: " << allocation_timing_.elapsed_time_count() / allocation_count_.load() << " us\n";
-    }
-    if (deallocation_count_ > 0)
-    {
-      ss << "Avg deallocation time: " << deallocation_timing_.elapsed_time_count() / deallocation_count_.load()
-         << " us\n";
-    }
-    ss << line;
-    auto bstats = this->Base::print();
-    if (!bstats.empty())
-    {
-      ss << this->Base::print();
-      ss << line;
-    }
-    return ss.str();
+    return print_statistics({.arenas_allocated_   = arenas_allocated_.load(),
+                             .peak_allocation_    = peak_allocation_.load(),
+                             .allocation_         = allocation_.load(),
+                             .allocation_count_   = allocation_count_.load(),
+                             .deallocation_count_ = deallocation_count_.load(),
+                             .allocation_time_    = allocation_timing_.elapsed_time_count(),
+                             .deallocation_time_  = deallocation_timing_.elapsed_time_count()},
+                            ouly::type_name<TagArg>(), this->Base::print());
   }
 
   void report_new_arena(std::uint32_t count = 1)
@@ -272,36 +266,14 @@ struct statistics_impl<TagArg, Base, ouly::cfg::memory_stat_type::e_compute> : p
 
   auto print() -> std::string
   {
-    constexpr uint32_t max_size = 79;
-    std::string        line(max_size, '=');
-    line += "\n";
-    std::stringstream ss;
-    ss << line;
-    ss << "Stats for: " << static_cast<std::string_view>(ouly::type_name<TagArg>()) << "\n";
-    ss << line;
-    ss << "Arenas allocated: " << arenas_allocated_ << "\n"
-       << "Peak allocation: " << peak_allocation_ << "\n"
-       << "Final allocation: " << allocation_ << "\n"
-       << "Total allocation call: " << allocation_count_ << "\n"
-       << "Total deallocation call: " << deallocation_count_ << "\n"
-       << "Total allocation time: " << allocation_timing_.elapsed_time_count() << " us \n"
-       << "Total deallocation time: " << deallocation_timing_.elapsed_time_count() << " us\n";
-    if (allocation_count_ > 0)
-    {
-      ss << "Avg allocation time: " << allocation_timing_.elapsed_time_count() / allocation_count_ << " us\n";
-    }
-    if (deallocation_count_ > 0)
-    {
-      ss << "Avg deallocation time: " << deallocation_timing_.elapsed_time_count() / deallocation_count_ << " us\n";
-    }
-    ss << line;
-    auto bstats = this->Base::print();
-    if (!bstats.empty())
-    {
-      ss << this->Base::print();
-      ss << line;
-    }
-    return ss.str();
+    return print_statistics({.arenas_allocated_   = arenas_allocated_,
+                             .peak_allocation_    = peak_allocation_,
+                             .allocation_         = allocation_,
+                             .allocation_count_   = allocation_count_,
+                             .deallocation_count_ = deallocation_count_,
+                             .allocation_time_    = allocation_timing_.elapsed_time_count(),
+                             .deallocation_time_  = deallocation_timing_.elapsed_time_count()},
+                            ouly::type_name<TagArg>(), this->Base::print());
   }
 
   void report_new_arena(std::uint32_t count = 1)

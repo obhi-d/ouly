@@ -205,6 +205,11 @@ public:
 
   OULY_API coalescing_arena_allocator();
   OULY_API explicit coalescing_arena_allocator(size_type arena_size);
+  OULY_API coalescing_arena_allocator(coalescing_arena_allocator const& other);
+  OULY_API coalescing_arena_allocator(coalescing_arena_allocator&& other) noexcept;
+  OULY_API ~coalescing_arena_allocator() noexcept;
+  OULY_API auto operator=(coalescing_arena_allocator const& other) -> coalescing_arena_allocator&;
+  OULY_API auto operator=(coalescing_arena_allocator&& other) noexcept -> coalescing_arena_allocator&;
 
   OULY_API void set_arena_size(size_type size) noexcept;
 
@@ -646,15 +651,15 @@ private:
   OULY_API void               set_result_state(ca_defrag_result& result) const;
   [[nodiscard]] OULY_API auto allocate_move_id() -> ca_move_id;
 
-  std::vector<arena_state> arena_pool_ = {arena_state{}};
+  std::vector<arena_state> arena_pool_;
   std::vector<uint16_t>    arena_order_;
   std::vector<uint16_t>    free_arenas_;
   std::vector<uint16_t>    emptied_;
 
-  std::vector<block_node>     blocks_;
-  std::vector<bins_type> bins_;
-  std::vector<uint32_t>  bin_classes_;
-  uint32_t               free_block_ = null_index;
+  std::vector<block_node> blocks_;
+  std::vector<bins_type>  bins_;
+  std::vector<uint32_t>   bin_classes_;
+  uint32_t                free_block_ = null_index;
 
   std::optional<evacuation_target> target_;
   ca_defrag_statistics             statistics_;
