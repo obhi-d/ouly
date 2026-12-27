@@ -78,8 +78,8 @@ public:
   {
     ouly::detail::coro_state& state = awaiting_coro.promise();
 
-    std::coroutine_handle<> prev =
-     state.continuation_.exchange(ouly::detail::completed_sentinel(), std::memory_order_acq_rel);
+    auto prev = std::coroutine_handle<>::from_address(
+     state.continuation_.exchange(ouly::detail::completed_sentinel().address(), std::memory_order_acq_rel));
 
     // Scheduler-bound continuations are enqueued as fresh work. A coroutine resumed manually
     // outside a scheduler falls back to symmetric transfer so it still makes progress.
@@ -106,7 +106,7 @@ public:
   [[nodiscard]] auto await_ready() const noexcept -> bool
   {
     auto& state = static_cast<ouly::detail::coro_state&>(coro_.promise());
-    return state.continuation_.load(std::memory_order_acquire) == ouly::detail::completed_sentinel();
+    return state.continuation_.load(std::memory_order_acquire) == ouly::detail::completed_sentinel().address();
   }
 
   template <typename AwaitingPromise>
@@ -123,8 +123,8 @@ public:
       state.continuation_dispatch_.store(nullptr, std::memory_order_release);
     }
     // Try to install ourselves as the continuation.
-    std::coroutine_handle<> expected = nullptr;
-    if (state.continuation_.compare_exchange_strong(expected, awaiting_coro, std::memory_order_acq_rel,
+    void* expected = nullptr;
+    if (state.continuation_.compare_exchange_strong(expected, awaiting_coro.address(), std::memory_order_acq_rel,
                                                     std::memory_order_acquire))
     {
       if (auto* ctx = ouly::detail::coroutine_context_slot<typename PromiseArg::context_type>::current)
@@ -138,7 +138,7 @@ public:
     // - If we observed "completed", run inline (do not suspend).
     // - If we observed some *other* non-null, that's a logic error
     //   (multiple awaiters for a single task).
-    if (expected != ouly::detail::completed_sentinel())
+    if (expected != ouly::detail::completed_sentinel().address())
     {
       OULY_ASSERT(false && "A coroutine task supports only one awaiter");
       std::terminate();

@@ -4,6 +4,7 @@
 #include "ouly/scheduler/detail/cache_optimized_data.hpp"
 #include "ouly/scheduler/detail/mpmc_ring.hpp"
 #include "ouly/scheduler/detail/spmc_ring.hpp"
+#include "ouly/scheduler/detail/v3/workgroup_desc.hpp"
 #include "ouly/scheduler/v3/task_context.hpp"
 #include "ouly/utility/user_config.hpp"
 #include <atomic>
@@ -17,20 +18,9 @@
 
 namespace ouly::detail::v3
 {
-static constexpr uint32_t max_workgroup    = 32;   // Maximum number of workgroups supported
 static constexpr uint32_t mailbox_capacity = 1024; // Capacity of the cross-thread mailbox
 
 using work_item = ouly::v3::task_delegate;
-
-/**
- * @brief Description of a workgroup, captured before begin_execution() freezes the layout.
- */
-struct workgroup_desc
-{
-  uint32_t start_        = 0;
-  uint32_t thread_count_ = 0;
-  uint32_t priority_     = 0;
-};
 
 /**
  * @brief v3 workgroup: fixed worker membership, per-member Chase-Lev deque + MPMC mailbox.

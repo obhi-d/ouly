@@ -3,8 +3,8 @@
 #include "ouly/scheduler/co_task.hpp"
 #include "ouly/scheduler/detail/allocation.hpp"
 #include "ouly/scheduler/detail/cache_optimized_data.hpp"
-#include "ouly/scheduler/detail/v3/worker.hpp"
-#include "ouly/scheduler/detail/v3/workgroup.hpp"
+#include "ouly/scheduler/detail/owned_array.hpp"
+#include "ouly/scheduler/detail/v3/workgroup_desc.hpp"
 #include "ouly/scheduler/v3/task_context.hpp"
 #include "ouly/scheduler/worker_structs.hpp"
 #include "ouly/utility/config.hpp"
@@ -17,6 +17,12 @@
 #include <mutex>
 #include <thread>
 #include <vector>
+
+namespace ouly::detail::v3
+{
+class worker;
+class workgroup;
+} // namespace ouly::detail::v3
 
 namespace ouly::v3
 {
@@ -60,7 +66,7 @@ public:
   using delegate_type = ouly::v3::task_delegate;
   using context_type  = ouly::v3::task_context;
 
-  OULY_API scheduler() noexcept                  = default;
+  OULY_API scheduler() noexcept;
   scheduler(scheduler const&)                    = delete;
   auto operator=(scheduler const&) -> scheduler& = delete;
   OULY_API ~scheduler() noexcept;
@@ -68,35 +74,8 @@ public:
   /**
    * @brief Move is only valid before begin_execution() (no worker threads running).
    */
-  scheduler(scheduler&& other) noexcept
-      : workers_(std::move(other.workers_)), workgroups_(std::move(other.workgroups_)),
-        threads_(std::move(other.threads_)), workgroup_descs_(other.workgroup_descs_),
-        entry_fn_(std::move(other.entry_fn_)), worker_count_(other.worker_count_),
-        workgroup_count_(other.workgroup_count_), stop_(other.stop_.load(std::memory_order_relaxed))
-  {
-    OULY_ASSERT(other.threads_.empty());
-    other.worker_count_    = 0;
-    other.workgroup_count_ = 0;
-  }
-
-  auto operator=(scheduler&& other) noexcept -> scheduler&
-  {
-    if (this != &other)
-    {
-      OULY_ASSERT(other.threads_.empty());
-      stop_.store(other.stop_.load(std::memory_order_relaxed), std::memory_order_relaxed);
-      workers_               = std::move(other.workers_);
-      workgroups_            = std::move(other.workgroups_);
-      threads_               = std::move(other.threads_);
-      workgroup_descs_       = other.workgroup_descs_;
-      entry_fn_              = std::move(other.entry_fn_);
-      worker_count_          = other.worker_count_;
-      workgroup_count_       = other.workgroup_count_;
-      other.worker_count_    = 0;
-      other.workgroup_count_ = 0;
-    }
-    return *this;
-  }
+  OULY_API      scheduler(scheduler&& other) noexcept;
+  OULY_API auto operator=(scheduler&& other) noexcept -> scheduler&;
 
   /**
    * @brief Submits a coroutine-based task to be executed by the scheduler
@@ -255,12 +234,12 @@ public:
 private:
   friend class task_context;
 
-  OULY_API void submit_internal(task_context const& current, workgroup_id dst, detail::v3::work_item const& work);
+  OULY_API void submit_internal(task_context const& current, workgroup_id dst, delegate_type const& work);
 
   void run_worker(worker_id wid, scheduler_worker_entry entry);
 
   auto try_execute_one(worker_id wid) noexcept -> bool;
-  void execute_work(detail::v3::worker& wkr, uint32_t group_index, detail::v3::work_item& work) noexcept;
+  void execute_work(detail::v3::worker& wkr, uint32_t group_index, delegate_type& work) noexcept;
   void notify_workers(uint32_t count) noexcept;
   void wake_parked() noexcept;
   template <typename Predicate>
@@ -284,9 +263,9 @@ private:
   // Poll attempts before an idle worker parks. See set_idle_spin_count().
   std::atomic<uint32_t> idle_spin_count_{0};
 
-  std::unique_ptr<detail::v3::worker[]>    workers_;
-  std::unique_ptr<detail::v3::workgroup[]> workgroups_;
-  std::vector<std::thread>                 threads_;
+  ouly::detail::owned_array<detail::v3::worker>    workers_;
+  ouly::detail::owned_array<detail::v3::workgroup> workgroups_;
+  std::vector<std::thread>                         threads_;
 
   std::array<detail::v3::workgroup_desc, detail::v3::max_workgroup> workgroup_descs_{};
 

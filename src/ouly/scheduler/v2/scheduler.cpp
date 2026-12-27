@@ -70,6 +70,33 @@ struct scheduler::worker_initializer
   std::array<workgroup_desc, detail::v2::max_workgroup> workgroup_descriptions_;
 };
 
+scheduler::scheduler() noexcept = default;
+
+scheduler::scheduler(scheduler&& other) noexcept
+    : stop_(other.stop_.load()), initializer_(std::move(other.initializer_)), workers_(std::move(other.workers_)),
+      workgroups_(std::move(other.workgroups_)), threads_(std::move(other.threads_)),
+      entry_fn_(std::move(other.entry_fn_)), worker_count_(other.worker_count_),
+      workgroup_count_(other.workgroup_count_)
+{
+  other.worker_count_ = 0;
+}
+
+auto scheduler::operator=(scheduler&& other) noexcept -> scheduler&
+{
+  if (this != &other)
+  {
+    stop_            = other.stop_.load();
+    initializer_     = std::move(other.initializer_);
+    workers_         = std::move(other.workers_);
+    workgroups_      = std::move(other.workgroups_);
+    threads_         = std::move(other.threads_);
+    entry_fn_        = std::move(other.entry_fn_);
+    worker_count_    = other.worker_count_;
+    workgroup_count_ = other.workgroup_count_;
+  }
+  return *this;
+}
+
 scheduler::~scheduler() noexcept
 {
   if (!stop_.load())
@@ -158,7 +185,7 @@ void scheduler::run_worker(worker_id wid, scheduler_worker_entry entry)
   g_worker_id = wid;
   // distinct per worker, otherwise every thief walks the same victim sequence
   g_random_seed = (wid.get_index() + 1U) * initial_seed_mask;
-  g_worker    = &ouly::detail::vector_access(workers_, wid.get_index());
+  g_worker      = &ouly::detail::vector_access(workers_, wid.get_index());
 
   // Execute the entry function if provided
   if (entry)
@@ -376,7 +403,7 @@ void scheduler::begin_execution(scheduler_worker_entry&& entry, void* user_conte
     }
   }
 
-  workgroups_ = std::make_unique<detail::v2::workgroup[]>(workgroup_count_);
+  workgroups_ = ouly::detail::owned_array<detail::v2::workgroup>(workgroup_count_);
 
   for (uint32_t i = 0; i < workgroup_count_; ++i)
   {
@@ -390,7 +417,7 @@ void scheduler::begin_execution(scheduler_worker_entry&& entry, void* user_conte
   }
 
   // Initialize workers and workgroups
-  workers_ = std::make_unique<detail::v2::worker[]>(worker_count_);
+  workers_ = ouly::detail::owned_array<detail::v2::worker>(worker_count_);
 
   // Per-worker backoff lives inside each worker
 

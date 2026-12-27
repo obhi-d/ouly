@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MIT
 #pragma once
+#include "ouly/scheduler/co_task.hpp"
 #include "ouly/scheduler/detail/allocation.hpp"
-#include "ouly/scheduler/detail/parking_event.hpp"
+#include "ouly/scheduler/detail/cache_optimized_data.hpp"
+#include "ouly/scheduler/detail/owned_array.hpp"
 #include "ouly/scheduler/detail/v1/worker.hpp"
+#include "ouly/scheduler/detail/v1/workgroup.hpp"
 #include "ouly/scheduler/v1/task_context.hpp"
 #include "ouly/scheduler/worker_structs.hpp"
 #include "ouly/utility/common.hpp"
@@ -14,6 +17,13 @@
 #include <new>
 #include <thread>
 #include <type_traits>
+#include <vector>
+
+namespace ouly::detail::v1
+{
+struct group_range;
+struct worker_stats;
+} // namespace ouly::detail::v1
 
 namespace ouly::v1
 {
@@ -100,35 +110,11 @@ public:
   using delegate_type = ouly::v1::task_delegate;
   using context_type  = ouly::v1::task_context;
 
-  scheduler() noexcept                           = default;
-  scheduler(const scheduler&)                    = delete;
-  auto operator=(const scheduler&) -> scheduler& = delete;
-
-  scheduler(scheduler&& other) noexcept
-      : worker_count_(other.worker_count_), stop_(other.stop_.load()), workers_(std::move(other.workers_)),
-        group_ranges_(std::move(other.group_ranges_)), wake_data_(std::move(other.wake_data_)),
-        workgroups_(std::move(other.workgroups_)), threads_(std::move(other.threads_)),
-        entry_fn_(std::move(other.entry_fn_))
-  {
-    other.worker_count_ = 0;
-  }
-
-  auto operator=(scheduler&& other) noexcept -> scheduler&
-  {
-    if (this != &other)
-    {
-      workgroups_         = std::move(other.workgroups_);
-      workers_            = std::move(other.workers_);
-      worker_count_       = other.worker_count_;
-      stop_               = other.stop_.load();
-      entry_fn_           = std::move(other.entry_fn_);
-      group_ranges_       = std::move(other.group_ranges_);
-      wake_data_          = std::move(other.wake_data_);
-      other.worker_count_ = 0;
-    }
-    return *this;
-  }
-
+  OULY_API scheduler() noexcept;
+  scheduler(const scheduler&)                             = delete;
+  auto          operator=(const scheduler&) -> scheduler& = delete;
+  OULY_API      scheduler(scheduler&& other) noexcept;
+  OULY_API auto operator=(scheduler&& other) noexcept -> scheduler&;
   OULY_API ~scheduler() noexcept;
 
   /**
@@ -400,15 +386,7 @@ private:
 
   static constexpr std::size_t cache_line_size = ouly::detail::cache_line_size;
 
-  // Cache-aligned wake data to prevent false sharing
-  struct wake_data
-  {
-    std::atomic_bool status_{false};
-    // Counting on purpose: the wake protocol can leave one stale token behind when a worker
-    // finds work during its pre-sleep double-check. A stale token only causes a single spurious
-    // wakeup and is consumed by the next acquire.
-    ouly::detail::parking_event event_;
-  };
+  struct wake_data;
 
   using aligned_worker    = ouly::detail::cache_optimized_data<ouly::detail::v1::worker>;
   using aligned_wake_data = ouly::detail::cache_optimized_data<wake_data>;
@@ -416,11 +394,11 @@ private:
   // Memory layout optimization: Allocate all scheduler data in a single block
   // for better cache locality and reduced allocator overhead
   // Hot data: accessed frequently during task execution
-  std::unique_ptr<aligned_worker[]>                workers_;
-  std::unique_ptr<ouly::detail::v1::group_range[]> group_ranges_;
-  std::unique_ptr<aligned_wake_data[]>             wake_data_;
+  ouly::detail::owned_array<aligned_worker>                workers_;
+  ouly::detail::owned_array<ouly::detail::v1::group_range> group_ranges_;
+  ouly::detail::owned_array<aligned_wake_data>             wake_data_;
   // Allocated only when the library counts stats.
-  std::unique_ptr<ouly::detail::v1::worker_stats[]> stats_;
+  ouly::detail::owned_array<ouly::detail::v1::worker_stats> stats_;
 
   // Work groups - frequently accessed during work stealing
   std::vector<ouly::detail::v1::workgroup> workgroups_;

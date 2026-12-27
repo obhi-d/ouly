@@ -19,11 +19,12 @@ struct coro_state
 {
   using continuation_dispatch = auto (*)(std::coroutine_handle<>) noexcept -> std::coroutine_handle<>;
 
-  std::atomic<std::coroutine_handle<>> continuation_{nullptr};
-  std::atomic_bool                     started_{false};
-  std::atomic<continuation_dispatch>   continuation_dispatch_{nullptr};
-  workgroup_id                         resume_group_;
-  bool                                 detached_ = false;
+  // The address of a std::coroutine_handle<>, because std::atomic of a class is costly to instantiate
+  std::atomic<void*>                 continuation_{nullptr};
+  std::atomic_bool                   started_{false};
+  std::atomic<continuation_dispatch> continuation_dispatch_{nullptr};
+  workgroup_id                       resume_group_;
+  bool                               detached_ = false;
 };
 
 template <TaskContext WC>

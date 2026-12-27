@@ -6,9 +6,8 @@
 #include "ouly/scheduler/config.hpp"
 #include "ouly/scheduler/detail/allocation.hpp"
 #include "ouly/scheduler/detail/cache_optimized_data.hpp"
-#include "ouly/scheduler/detail/mpmc_ring.hpp"
-#include "ouly/scheduler/detail/v2/worker.hpp"
-#include "ouly/scheduler/detail/v2/workgroup.hpp"
+#include "ouly/scheduler/detail/owned_array.hpp"
+#include "ouly/scheduler/v2/task_context.hpp"
 #include "ouly/scheduler/worker_structs.hpp"
 #include "ouly/utility/config.hpp"
 #include "ouly/utility/type_traits.hpp"
@@ -26,6 +25,12 @@
 #pragma warning(push)
 #pragma warning(disable : 4324) // structure was padded due to alignment specifier
 #endif
+
+namespace ouly::detail::v2
+{
+class worker;
+class workgroup;
+} // namespace ouly::detail::v2
 
 namespace ouly::v2
 {
@@ -60,7 +65,6 @@ class scheduler
   // Type aliases for v2 implementation
   using workgroup_v2 = ouly::detail::v2::workgroup;
   using worker_v2    = ouly::detail::v2::worker;
-  using work_item_v2 = ouly::detail::v2::work_item;
 
 public:
   static constexpr uint32_t work_scale = 4;
@@ -68,35 +72,13 @@ public:
   using delegate_type = ouly::v2::task_delegate;
   using context_type  = ouly::v2::task_context;
 
-  OULY_API scheduler() noexcept                      = default;
+  OULY_API scheduler() noexcept;
   OULY_API scheduler(const scheduler&)               = delete;
   auto     operator=(const scheduler&) -> scheduler& = delete;
   OULY_API ~scheduler() noexcept;
 
-  scheduler(scheduler&& other) noexcept
-      : stop_(other.stop_.load()), initializer_(std::move(other.initializer_)), workers_(std::move(other.workers_)),
-        workgroups_(std::move(other.workgroups_)), threads_(std::move(other.threads_)),
-        entry_fn_(std::move(other.entry_fn_)), worker_count_(other.worker_count_),
-        workgroup_count_(other.workgroup_count_)
-  {
-    other.worker_count_ = 0;
-  }
-
-  auto operator=(scheduler&& other) noexcept -> scheduler&
-  {
-    if (this != &other)
-    {
-      stop_            = other.stop_.load();
-      initializer_     = std::move(other.initializer_);
-      workers_         = std::move(other.workers_);
-      workgroups_      = std::move(other.workgroups_);
-      threads_         = std::move(other.threads_);
-      entry_fn_        = std::move(other.entry_fn_);
-      worker_count_    = other.worker_count_;
-      workgroup_count_ = other.workgroup_count_;
-    }
-    return *this;
-  }
+  OULY_API      scheduler(scheduler&& other) noexcept;
+  OULY_API auto operator=(scheduler&& other) noexcept -> scheduler&;
 
   /**
    * @brief Submits a coroutine-based task to be executed by the scheduler
@@ -280,8 +262,7 @@ private:
   /**
    * @brief Submit a work for execution - new implementation using mailbox system
    */
-  OULY_API void submit_internal(ouly::v2::task_context const& current, workgroup_id dst,
-                                detail::v2::work_item const& work);
+  OULY_API void submit_internal(ouly::v2::task_context const& current, workgroup_id dst, delegate_type const& work);
 
   /**
    * @brief Run worker thread main loop
@@ -298,7 +279,7 @@ private:
   /**
    * @brief Execute a work item
    */
-  void execute_work(worker_id wid, detail::v2::work_item& work) noexcept;
+  void execute_work(worker_id wid, delegate_type& work) noexcept;
 
   /**
    * @brief Account for a dequeued item and recruit another worker if more work remains
@@ -317,8 +298,6 @@ private:
 
   struct worker_initializer;
 
-  static constexpr uint32_t max_workgroup_v2 = ouly::detail::v2::max_workgroup;
-
   // Hot atomics live on separate cache lines: pending_ is bumped on every submit and completion and
   // the parking pair on every submit, while stop_ is read by every worker on each loop iteration.
   static constexpr std::size_t cache_line_size = ouly::detail::cache_line_size;
@@ -331,10 +310,9 @@ private:
   alignas(cache_line_size) std::atomic_int64_t pending_{0}; // Submitted tasks not yet finished (queued + in-flight)
   alignas(cache_line_size) std::shared_ptr<worker_initializer> initializer_ = nullptr;
 
-  std::unique_ptr<worker_v2[]> workers_;
-
-  std::unique_ptr<workgroup_v2[]> workgroups_;
-  std::vector<std::thread>        threads_;
+  ouly::detail::owned_array<worker_v2>    workers_;
+  ouly::detail::owned_array<workgroup_v2> workgroups_;
+  std::vector<std::thread>                threads_;
 
   // Scheduler state and configuration (cold data)
   [[no_unique_address]] ouly::detail::scheduler_node_pool node_pool_;

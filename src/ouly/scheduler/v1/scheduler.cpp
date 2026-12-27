@@ -2,10 +2,13 @@
 
 #include "ouly/scheduler/v1/scheduler.hpp"
 #include "ouly/scheduler/co_task.hpp"
+#include "ouly/scheduler/detail/mpmc_ring.hpp"
+#include "ouly/scheduler/detail/parking_event.hpp"
 #include "ouly/scheduler/detail/pause.hpp"
 #include "ouly/scheduler/v1/task_context.hpp"
 #include "ouly/scheduler/worker_structs.hpp"
 #include "ouly/utility/common.hpp"
+#include <array>
 #include <atomic>
 #include <barrier>
 #include <chrono>
@@ -15,6 +18,122 @@
 #include <semaphore>
 #include <span>
 #include <utility>
+
+namespace ouly::detail::v1
+{
+static constexpr uint32_t max_worker_groups = 32;
+
+constexpr auto init_priority_order() noexcept -> std::array<uint8_t, max_worker_groups>
+{
+  std::array<uint8_t, max_worker_groups> order{};
+  order.fill(std::numeric_limits<uint8_t>::max());
+  return order;
+}
+
+struct group_range
+{
+  std::array<uint8_t, max_worker_groups> priority_order_ = init_priority_order();
+  uint32_t                               count_          = 0;
+  uint32_t                               mask_           = 0;
+
+  // Store the range of threads this worker can steal from
+  // This represents threads that belong to at least one shared workgroup
+  uint32_t steal_range_start_ = 0;
+  uint32_t steal_range_end_   = 0;
+
+  // Bitset of threads this worker can steal from (for precise control)
+  // Bit i is set if this worker can steal from worker i
+  uint64_t steal_mask_ = 0;
+};
+
+/// Live counters behind ouly::v1::scheduler_stats; only built and updated with OULY_SCHEDULER_STATS.
+struct alignas(ouly::detail::cache_line_size) worker_stats
+{
+  std::atomic<uint64_t> tasks_executed_{0};
+  std::atomic<uint64_t> task_ns_{0};
+  std::atomic<uint64_t> failed_scans_{0};
+  std::atomic<uint64_t> failed_scan_ns_{0};
+  std::atomic<uint64_t> parks_{0};
+  std::atomic<uint64_t> park_ns_{0};
+  std::atomic<uint64_t> empty_wakes_{0};
+  std::atomic<uint64_t> wake_tokens_{0};
+};
+
+workgroup::workgroup() noexcept  = default;
+workgroup::~workgroup() noexcept = default;
+
+workgroup::workgroup(workgroup&& other) noexcept
+    : per_worker_queues_(std::move(other.per_worker_queues_)), thread_count_(other.thread_count_),
+      start_thread_idx_(other.start_thread_idx_), end_thread_idx_(other.end_thread_idx_), priority_(other.priority_)
+{
+  other.thread_count_     = 0;
+  other.start_thread_idx_ = 0;
+  other.end_thread_idx_   = 0;
+  other.priority_         = 0;
+}
+
+auto workgroup::operator=(workgroup&& other) noexcept -> workgroup&
+{
+  if (this != &other)
+  {
+    // Move all data members
+    per_worker_queues_ = std::move(other.per_worker_queues_);
+    thread_count_      = other.thread_count_;
+    start_thread_idx_  = other.start_thread_idx_;
+    end_thread_idx_    = other.end_thread_idx_;
+    priority_          = other.priority_;
+
+    // Reset the source object
+    other.thread_count_     = 0;
+    other.start_thread_idx_ = 0;
+    other.end_thread_idx_   = 0;
+    other.priority_         = 0;
+  }
+  return *this;
+}
+
+auto workgroup::create_group(uint32_t start, uint32_t count, uint32_t priority) noexcept -> uint32_t
+{
+  thread_count_     = count;
+  start_thread_idx_ = start;
+  end_thread_idx_   = start + count;
+  priority_         = priority;
+
+  // Allocate per-worker queues for this workgroup
+  per_worker_queues_ = ouly::detail::owned_array<mpmc_work_ring>(count);
+
+  return start + count;
+}
+
+inline auto workgroup::push_item_to_worker(uint32_t worker_offset, work_item const& item) -> bool
+{
+  if (worker_offset >= thread_count_)
+  {
+    return false;
+  }
+
+  if (ouly::detail::vector_access(per_worker_queues_, worker_offset).emplace(item))
+  {
+    // Publish the increase in available work with release semantics so
+    // threads performing acquire loads observe the update reliably.
+    tally_.fetch_add(1, std::memory_order_release);
+    return true;
+  }
+
+  return false;
+}
+
+inline auto workgroup::pop_item_from_worker(uint32_t worker_offset, work_item& item) const -> bool
+{
+  if (worker_offset >= thread_count_)
+  {
+    return false;
+  }
+
+  return ouly::detail::vector_access(per_worker_queues_, worker_offset).pop(item);
+}
+
+} // namespace ouly::detail::v1
 
 namespace ouly::v1
 {
@@ -70,6 +189,43 @@ auto task_context::this_context::get() noexcept -> task_context const&
 auto task_context::this_context::get_worker_id() noexcept -> worker_id
 {
   return g_worker_id;
+}
+
+// Cache-aligned wake data to prevent false sharing
+struct scheduler::wake_data
+{
+  std::atomic_bool status_{false};
+  // Counting on purpose: the wake protocol can leave one stale token behind when a worker
+  // finds work during its pre-sleep double-check. A stale token only causes a single spurious
+  // wakeup and is consumed by the next acquire.
+  ouly::detail::parking_event event_;
+};
+
+scheduler::scheduler() noexcept = default;
+
+scheduler::scheduler(scheduler&& other) noexcept
+    : worker_count_(other.worker_count_), stop_(other.stop_.load()), workers_(std::move(other.workers_)),
+      group_ranges_(std::move(other.group_ranges_)), wake_data_(std::move(other.wake_data_)),
+      workgroups_(std::move(other.workgroups_)), threads_(std::move(other.threads_)),
+      entry_fn_(std::move(other.entry_fn_))
+{
+  other.worker_count_ = 0;
+}
+
+auto scheduler::operator=(scheduler&& other) noexcept -> scheduler&
+{
+  if (this != &other)
+  {
+    workgroups_         = std::move(other.workgroups_);
+    workers_            = std::move(other.workers_);
+    worker_count_       = other.worker_count_;
+    stop_               = other.stop_.load();
+    entry_fn_           = std::move(other.entry_fn_);
+    group_ranges_       = std::move(other.group_ranges_);
+    wake_data_          = std::move(other.wake_data_);
+    other.worker_count_ = 0;
+  }
+  return *this;
 }
 
 scheduler::~scheduler() noexcept
@@ -503,12 +659,12 @@ auto scheduler::compute_group_range(uint32_t worker_index) -> bool
 
 void scheduler::begin_execution(scheduler_worker_entry&& entry, void* user_context)
 {
-  workers_      = std::make_unique<aligned_worker[]>(worker_count_);
-  group_ranges_ = std::make_unique<ouly::detail::v1::group_range[]>(worker_count_);
-  wake_data_    = std::make_unique<aligned_wake_data[]>(worker_count_);
+  workers_      = ouly::detail::owned_array<aligned_worker>(worker_count_);
+  group_ranges_ = ouly::detail::owned_array<ouly::detail::v1::group_range>(worker_count_);
+  wake_data_    = ouly::detail::owned_array<aligned_wake_data>(worker_count_);
   if constexpr (stats_compiled)
   {
-    stats_ = std::make_unique<ouly::detail::v1::worker_stats[]>(worker_count_);
+    stats_ = ouly::detail::owned_array<ouly::detail::v1::worker_stats>(worker_count_);
   }
   // per-worker backoff is stored in each worker structure; no global init required
 
@@ -524,7 +680,7 @@ void scheduler::begin_execution(scheduler_worker_entry&& entry, void* user_conte
     compute_group_range(worker_index);
 
     auto wgroup_count = static_cast<uint32_t>(workgroups_.size());
-    worker.contexts_  = std::make_unique<task_context[]>(wgroup_count);
+    worker.contexts_  = ouly::detail::owned_array<task_context>(wgroup_count);
     for (uint32_t g = 0; g < wgroup_count; ++g)
     {
       ouly::detail::vector_access(worker.contexts_, g) =

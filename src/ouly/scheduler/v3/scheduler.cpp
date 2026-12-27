@@ -49,6 +49,38 @@ auto task_context::this_context::get_worker_id() noexcept -> worker_id
   return g_worker_id;
 }
 
+scheduler::scheduler() noexcept = default;
+
+scheduler::scheduler(scheduler&& other) noexcept
+    : workers_(std::move(other.workers_)), workgroups_(std::move(other.workgroups_)),
+      threads_(std::move(other.threads_)), workgroup_descs_(other.workgroup_descs_),
+      entry_fn_(std::move(other.entry_fn_)), worker_count_(other.worker_count_),
+      workgroup_count_(other.workgroup_count_), stop_(other.stop_.load(std::memory_order_relaxed))
+{
+  OULY_ASSERT(other.threads_.empty());
+  other.worker_count_    = 0;
+  other.workgroup_count_ = 0;
+}
+
+auto scheduler::operator=(scheduler&& other) noexcept -> scheduler&
+{
+  if (this != &other)
+  {
+    OULY_ASSERT(other.threads_.empty());
+    stop_.store(other.stop_.load(std::memory_order_relaxed), std::memory_order_relaxed);
+    workers_               = std::move(other.workers_);
+    workgroups_            = std::move(other.workgroups_);
+    threads_               = std::move(other.threads_);
+    workgroup_descs_       = other.workgroup_descs_;
+    entry_fn_              = std::move(other.entry_fn_);
+    worker_count_          = other.worker_count_;
+    workgroup_count_       = other.workgroup_count_;
+    other.worker_count_    = 0;
+    other.workgroup_count_ = 0;
+  }
+  return *this;
+}
+
 scheduler::~scheduler() noexcept
 {
   if (workers_ && !stop_.load(std::memory_order_relaxed))
@@ -219,7 +251,7 @@ void scheduler::run_worker(worker_id wid, scheduler_worker_entry entry)
 void scheduler::submit_internal([[maybe_unused]] task_context const& current, workgroup_id dst,
                                 work_item_type const& work)
 {
-  OULY_ASSERT(workgroups_ != nullptr);
+  OULY_ASSERT(static_cast<bool>(workgroups_));
   OULY_ASSERT(dst && dst.get_index() < workgroup_count_);
 
   auto& group = ouly::detail::vector_access(workgroups_, dst.get_index());
@@ -315,7 +347,7 @@ void scheduler::begin_execution(scheduler_worker_entry&& entry, void* user_conte
 
   OULY_ASSERT(workgroup_count_ > 0 && worker_count_ > 0);
 
-  workgroups_ = std::make_unique<workgroup_type[]>(workgroup_count_);
+  workgroups_ = ouly::detail::owned_array<workgroup_type>(workgroup_count_);
   for (uint32_t i = 0; i < workgroup_count_; ++i)
   {
     auto const& desc = ouly::detail::vector_access(workgroup_descs_, i);
@@ -325,7 +357,7 @@ void scheduler::begin_execution(scheduler_worker_entry&& entry, void* user_conte
     }
   }
 
-  workers_ = std::make_unique<worker_type[]>(worker_count_);
+  workers_ = ouly::detail::owned_array<worker_type>(worker_count_);
   for (uint32_t w = 0; w < worker_count_; ++w)
   {
     auto& wkr = ouly::detail::vector_access(workers_, w);

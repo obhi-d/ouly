@@ -30,7 +30,7 @@ namespace ouly::detail::v2
 static constexpr uint32_t max_workgroup = 32; // Maximum number of workgroups supported
 static constexpr uint32_t mpmc_capacity = 1024;
 // Simplified work item for the new architecture
-using work_item = task_delegate;
+using work_item = ouly::v2::task_delegate;
 
 /**
  * @brief New workgroup architecture with Chase-Lev work-stealing queues
