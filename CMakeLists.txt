@@ -42,10 +42,13 @@ set(OULY_SOURCES
     "src/ouly/allocators/ts_thread_local_allocator.cpp"
     "src/ouly/dsl/lite_yml.cpp"
     "src/ouly/dsl/microexpr.cpp"
+    "src/ouly/dsl/otn_reader.cpp"
+    "src/ouly/dsl/otn_writer.cpp"
     "src/ouly/scheduler/v1/scheduler.cpp"
     "src/ouly/scheduler/v2/scheduler.cpp"
     "src/ouly/scheduler/v3/scheduler.cpp"
     "src/ouly/serializers/lite_yml_parser_context.cpp"
+    "src/ouly/serializers/otn.cpp"
     "src/ouly/utility/string_utils.cpp"
 )
 

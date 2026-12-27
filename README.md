@@ -250,6 +250,7 @@ backed by a sparse vector. See the [ECS tutorial](https://obhi-d.github.io/ouly/
 ```cpp
 #include <ouly/serializers/binary_stream.hpp>
 #include <ouly/serializers/lite_yml.hpp>
+#include <ouly/serializers/otn.hpp>
 #include <ouly/serializers/serializers.hpp>
 
 struct settings
@@ -266,6 +267,11 @@ settings in{.name = "main", .width = 1280, .height = 720, .lods = {0, 1, 2}};
 std::string yaml = ouly::yml::to_string(in);
 settings    from_yaml;
 ouly::yml::from_string(from_yaml, yaml);
+
+// OTN (docs/otn.md): a small text notation whose errors carry line and column
+std::string text = ouly::otn::to_string(in);
+settings    from_otn;
+ouly::otn::from_string(from_otn, text);
 
 // Binary, little endian by default
 ouly::binary_output_stream out;

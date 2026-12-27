@@ -42,7 +42,8 @@ Where to look
    * - Serialization
      - ``binary_serializer.cpp``, ``binary_stream.cpp``, ``yaml_input_serializer.cpp``,
        ``yaml_output_serializer.cpp``, ``yaml_object.cpp``, ``yaml_runtime_type.cpp``,
-       ``yaml_runtime_type_convert.cpp``, ``yaml_large_data_test.cpp``, ``input_serializer.cpp`` and
+       ``yaml_runtime_type_convert.cpp``, ``yaml_large_data_test.cpp``, ``otn_language.cpp``,
+       ``otn_serializer.cpp``, ``input_serializer.cpp`` and
        ``output_serializer.cpp`` (adapters for nlohmann::json)
    * - Utilities and DSL
      - ``basic_tests.cpp``, ``string_utils.cpp``, ``program_args.cpp``, ``projected_view.cpp``,
