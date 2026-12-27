@@ -30,6 +30,7 @@ static constexpr uint32_t default_logical_task_divisior = 64;
  */
 struct scheduler_stats
 {
+  // NOLINTBEGIN(readability-identifier-naming): public names that callers already use
   uint64_t tasks_executed = 0;
   uint64_t task_ns        = 0;
   uint64_t failed_scans   = 0;
@@ -38,6 +39,7 @@ struct scheduler_stats
   uint64_t park_ns        = 0;
   uint64_t empty_wakes    = 0;
   uint64_t wake_tokens    = 0;
+  // NOLINTEND(readability-identifier-naming)
 };
 /**
  * @brief A task scheduler that manages concurrent execution across multiple worker threads and workgroups
@@ -334,7 +336,7 @@ public:
    * worker.
    */
   template <typename Done>
-  void cooperative_wait_until(worker_id thread, Done&& done)
+  void cooperative_wait_until(worker_id thread, Done done)
   {
     while (!done())
     {
@@ -385,8 +387,8 @@ private:
   OULY_API void cancel_park(worker_id thread) noexcept;
   /// Sleeps until notify() or a submit hands @p thread a wake token.
   OULY_API void park(worker_id thread) noexcept;
-  void        run_worker(worker_id /*thread*/, scheduler_worker_entry entry);
-  auto        get_work(worker_id thread, ouly::v1::task_delegate& work) noexcept -> workgroup_id;
+  void          run_worker(worker_id /*thread*/, scheduler_worker_entry entry);
+  auto          get_work(worker_id thread, ouly::v1::task_delegate& work) noexcept -> workgroup_id;
 
   auto work(worker_id /*thread*/) noexcept -> bool;
 

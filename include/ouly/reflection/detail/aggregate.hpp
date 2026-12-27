@@ -22,6 +22,7 @@ def generate_aggregate_lookup_pattern(max_n):
     """
     lines = []
 #Add function header
+    lines.append("// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)")
     lines.append("template <class T, class Fn>")
     lines.append("// NOLINTNEXTLINE")
     lines.append("[[nodiscard]] constexpr auto aggregate_lookup(Fn&& fn, T&& obj) noexcept -> decltype(auto)")
@@ -48,6 +49,7 @@ def generate_aggregate_lookup_pattern(max_n):
     lines.append("    return static_cast<Fn&&>(fn)();")
     lines.append("  }")
     lines.append("}")
+    lines.append("// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)")
 #Join all lines and return the result
     return "\n".join(lines)
 #Example usage
@@ -107,6 +109,7 @@ template <class T, class Fn>
   return aggregate_lookup(static_cast<Fn&&>(fn), xobj<std::remove_cvref_t<T>>);
 }
 
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 template <class T, class Fn>
 // NOLINTNEXTLINE
 [[nodiscard]] constexpr auto aggregate_lookup(Fn&& fn, T&& obj) noexcept -> decltype(auto)
@@ -1493,5 +1496,6 @@ template <class T, class Fn>
     return static_cast<Fn&&>(fn)();
   }
 }
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
 } // namespace ouly::detail

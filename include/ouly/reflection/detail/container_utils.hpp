@@ -13,6 +13,11 @@ namespace ouly::detail
 {
 
 template <typename Cont, typename... Args>
+concept ContainerIndexAssignableFrom = requires(Cont& container, std::size_t index, Args&&... args) {
+  container[index] = typename Cont::value_type(std::forward<Args>(args)...);
+};
+
+template <typename Cont, typename... Args>
 static inline void emplace(Cont& container, size_t index, Args&&... args)
 
 {
@@ -28,7 +33,7 @@ static inline void emplace(Cont& container, size_t index, Args&&... args)
   {
     container.push_back(std::forward<Args>(args)...);
   }
-  else if constexpr (requires { container[index] = typename Cont::value_type(std::forward<Args>(args)...); })
+  else if constexpr (ContainerIndexAssignableFrom<Cont, Args...>)
   {
     if (index < std::size(container))
     {

@@ -14,10 +14,10 @@ namespace ouly
 template <typename Class, typename Visitor>
 void visit(Class& obj, Visitor& visitor)
 {
-  using type            = std::decay_t<Class>;
-  using visitor_type    = std::decay_t<Visitor>;
-  using serializer_tag  = typename visitor_type::serializer_tag;
-  using serializer_type = typename visitor_type::serializer_type;
+  using type                    = std::decay_t<Class>;
+  using visitor_type            = std::decay_t<Visitor>;
+  using serializer_tag          = typename visitor_type::serializer_tag;
+  using serializer_type         = typename visitor_type::serializer_type;
   constexpr bool binary_visitor = []()
   {
     if constexpr (requires { typename visitor_type::binary; })
@@ -30,6 +30,8 @@ void visit(Class& obj, Visitor& visitor)
     }
   }();
 
+  // The order decides between categories that overlap, so equal branches stay apart
+  // NOLINTBEGIN(bugprone-branch-clone)
   if constexpr (ouly::detail::ExplicitlyReflected<type>)
   {
     return ouly::detail::visit_explicitly_reflected(obj, visitor);
@@ -101,6 +103,7 @@ void visit(Class& obj, Visitor& visitor)
   {
     static_assert(always_false<type>, "This type is not serializable");
   }
+  // NOLINTEND(bugprone-branch-clone)
 }
 
 } // namespace ouly

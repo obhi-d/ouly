@@ -194,26 +194,7 @@ public:
         --id;
         if (in_range(arenas_[id], i_data))
         {
-          auto& item = arenas_[id];
-          // NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-          auto* head = static_cast<std::uint8_t*>(item.buffer_) + (item.arena_size_ - item.left_over_);
-          auto* end  = static_cast<std::uint8_t*>(i_data) + i_size;
-          // NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-          if (end == head)
-          {
-            auto const align = ouly::detail::alignment_of(i_alignment);
-            if (align > 1)
-            {
-              auto const bump = ouly::detail::load_linear_bump<size_type>(i_data);
-              OULY_ASSERT(bump <= item.arena_size_);
-              item.left_over_ = item.arena_size_ - bump;
-            }
-            else
-            {
-              item.left_over_ += i_size;
-            }
-          }
-
+          roll_back(arenas_[id], i_data, i_size, ouly::detail::alignment_of(i_alignment));
           break;
         }
       }
@@ -322,6 +303,29 @@ private:
     return index;
   }
 
+  /** @brief Reclaims the block when it is the last one of `item` */
+  static void roll_back(arena& item, address data, size_type size, std::size_t align)
+  {
+    // NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+    auto* head = static_cast<std::uint8_t*>(item.buffer_) + (item.arena_size_ - item.left_over_);
+    auto* end  = static_cast<std::uint8_t*>(data) + size;
+    // NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+    if (end != head)
+    {
+      return;
+    }
+    if (align > 1)
+    {
+      auto const bump = ouly::detail::load_linear_bump<size_type>(data);
+      OULY_ASSERT(bump <= item.arena_size_);
+      item.left_over_ = item.arena_size_ - bump;
+    }
+    else
+    {
+      item.left_over_ += size;
+    }
+  }
+
   /** @brief Worst-case rollback metadata and alignment padding needed in a fresh arena */
   static constexpr auto worst_case_padding(std::size_t align) -> size_type
   {
@@ -339,8 +343,8 @@ private:
   /** @brief Bump the head of `item`, reserving rollback metadata when configured */
   static auto allocate_from(arena& item, size_type size, std::size_t align) -> address
   {
+    auto const bump = item.arena_size_ - item.left_over_;
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-    auto const bump    = item.arena_size_ - item.left_over_;
     auto const head    = reinterpret_cast<std::uintptr_t>(item.buffer_) + bump;
     auto const padding = ouly::detail::linear_allocation_padding<Config, size_type>(head, align);
     if (item.left_over_ < size || (item.left_over_ - size) < padding)

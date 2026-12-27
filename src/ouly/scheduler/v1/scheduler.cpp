@@ -92,8 +92,8 @@ inline void scheduler::do_work(workgroup_id id, worker_id thread, ouly::detail::
       auto const start = now_ns();
       work(*worker.current_context_);
       auto& stats = ouly::detail::vector_access(stats_, thread.get_index());
-      add(stats.task_ns, now_ns() - start);
-      add(stats.tasks_executed, 1);
+      add(stats.task_ns_, now_ns() - start);
+      add(stats.tasks_executed_, 1);
     }
     else
     {
@@ -159,10 +159,10 @@ void scheduler::run_worker(worker_id thread, scheduler_worker_entry entry)
   entry(worker_id(thread.get_index()));
   entry = {};
 
-  bool woken = false;
+  [[maybe_unused]] bool woken = false; // only the statistics read it
   while (!stop_.load(std::memory_order_acquire))
   {
-    bool found_work = false;
+    [[maybe_unused]] bool found_work = false;
     while (work(thread))
     {
       found_work = true;
@@ -171,7 +171,7 @@ void scheduler::run_worker(worker_id thread, scheduler_worker_entry entry)
     {
       if (woken && !found_work)
       {
-        add(ouly::detail::vector_access(stats_, thread.get_index()).empty_wakes, 1);
+        add(ouly::detail::vector_access(stats_, thread.get_index()).empty_wakes_, 1);
       }
     }
     woken = false;
@@ -206,8 +206,8 @@ inline auto scheduler::work(worker_id thread) noexcept -> bool
     if constexpr (stats_compiled)
     {
       auto& stats = ouly::detail::vector_access(stats_, thread.get_index());
-      add(stats.failed_scan_ns, now_ns() - scan_start);
-      add(stats.failed_scans, 1);
+      add(stats.failed_scan_ns_, now_ns() - scan_start);
+      add(stats.failed_scans_, 1);
     }
     return false;
   }
@@ -370,7 +370,7 @@ void scheduler::wake_up(worker_id thread) noexcept
   {
     if constexpr (stats_compiled)
     {
-      add(ouly::detail::vector_access(stats_, thread.get_index()).wake_tokens, 1);
+      add(ouly::detail::vector_access(stats_, thread.get_index()).wake_tokens_, 1);
     }
     wake.event_.release();
   }
@@ -413,8 +413,8 @@ void scheduler::park(worker_id thread) noexcept
     auto const start = now_ns();
     wake.event_.acquire();
     auto& stats = ouly::detail::vector_access(stats_, thread.get_index());
-    add(stats.park_ns, now_ns() - start);
-    add(stats.parks, 1);
+    add(stats.park_ns_, now_ns() - start);
+    add(stats.parks_, 1);
   }
   else
   {
@@ -436,14 +436,14 @@ auto scheduler::get_stats(worker_id thread) const noexcept -> scheduler_stats
   }
   auto const& stats = ouly::detail::vector_access(stats_, thread.get_index());
   return {
-   .tasks_executed = stats.tasks_executed.load(std::memory_order_relaxed),
-   .task_ns        = stats.task_ns.load(std::memory_order_relaxed),
-   .failed_scans   = stats.failed_scans.load(std::memory_order_relaxed),
-   .failed_scan_ns = stats.failed_scan_ns.load(std::memory_order_relaxed),
-   .parks          = stats.parks.load(std::memory_order_relaxed),
-   .park_ns        = stats.park_ns.load(std::memory_order_relaxed),
-   .empty_wakes    = stats.empty_wakes.load(std::memory_order_relaxed),
-   .wake_tokens    = stats.wake_tokens.load(std::memory_order_relaxed),
+   .tasks_executed = stats.tasks_executed_.load(std::memory_order_relaxed),
+   .task_ns        = stats.task_ns_.load(std::memory_order_relaxed),
+   .failed_scans   = stats.failed_scans_.load(std::memory_order_relaxed),
+   .failed_scan_ns = stats.failed_scan_ns_.load(std::memory_order_relaxed),
+   .parks          = stats.parks_.load(std::memory_order_relaxed),
+   .park_ns        = stats.park_ns_.load(std::memory_order_relaxed),
+   .empty_wakes    = stats.empty_wakes_.load(std::memory_order_relaxed),
+   .wake_tokens    = stats.wake_tokens_.load(std::memory_order_relaxed),
   };
 }
 
@@ -456,8 +456,8 @@ void scheduler::reset_stats() noexcept
   for (uint32_t index = 0; index < worker_count_; ++index)
   {
     auto& stats = ouly::detail::vector_access(stats_, index);
-    for (auto* counter : {&stats.tasks_executed, &stats.task_ns, &stats.failed_scans, &stats.failed_scan_ns,
-                          &stats.parks, &stats.park_ns, &stats.empty_wakes, &stats.wake_tokens})
+    for (auto* counter : {&stats.tasks_executed_, &stats.task_ns_, &stats.failed_scans_, &stats.failed_scan_ns_,
+                          &stats.parks_, &stats.park_ns_, &stats.empty_wakes_, &stats.wake_tokens_})
     {
       counter->store(0, std::memory_order_relaxed);
     }

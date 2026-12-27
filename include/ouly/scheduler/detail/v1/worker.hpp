@@ -64,14 +64,14 @@ struct worker
 /// Live counters behind ouly::v1::scheduler_stats; only built and updated with OULY_SCHEDULER_STATS.
 struct alignas(ouly::detail::cache_line_size) worker_stats
 {
-  std::atomic<uint64_t> tasks_executed{0};
-  std::atomic<uint64_t> task_ns{0};
-  std::atomic<uint64_t> failed_scans{0};
-  std::atomic<uint64_t> failed_scan_ns{0};
-  std::atomic<uint64_t> parks{0};
-  std::atomic<uint64_t> park_ns{0};
-  std::atomic<uint64_t> empty_wakes{0};
-  std::atomic<uint64_t> wake_tokens{0};
+  std::atomic<uint64_t> tasks_executed_{0};
+  std::atomic<uint64_t> task_ns_{0};
+  std::atomic<uint64_t> failed_scans_{0};
+  std::atomic<uint64_t> failed_scan_ns_{0};
+  std::atomic<uint64_t> parks_{0};
+  std::atomic<uint64_t> park_ns_{0};
+  std::atomic<uint64_t> empty_wakes_{0};
+  std::atomic<uint64_t> wake_tokens_{0};
 };
 
 } // namespace ouly::detail::v1

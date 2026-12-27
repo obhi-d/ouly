@@ -86,7 +86,9 @@ struct field_slots<std::index_sequence<I...>, M...> : field_slot<I, M>...
 
 struct field_slots_builder
 {
+  // Only refers to the fields, so there is nothing to forward
   template <typename... Args>
+  // NOLINTNEXTLINE(cppcoreguidelines-missing-std-forward)
   constexpr auto operator()(Args&&... args) const noexcept
   {
     return build(std::make_index_sequence<sizeof...(Args)>{}, args...);

@@ -277,8 +277,9 @@ public:
     {
       return 0;
     }
-    auto const* hash =
-     static_cast<std::uint32_t const*>(manager_(op::type_hash, const_cast<basic_any*>(this), nullptr));
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-const-cast)
+    auto*       self = const_cast<basic_any*>(this);
+    auto const* hash = static_cast<std::uint32_t const*>(manager_(op::type_hash, self, nullptr));
     return *hash;
   }
 
