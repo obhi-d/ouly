@@ -41,7 +41,7 @@ void from_chars(std::string_view sv, T& value)
   const char* end   = begin + sv.size();
 
   // std::from_chars does not take the wide character types
-  using parsed_type  = std::conditional_t<std::is_signed_v<T>, std::make_signed<T>, std::make_unsigned<T>>::type;
+  using parsed_type  = std::conditional_t<std::is_signed_v<T>, std::make_signed_t<T>, std::make_unsigned_t<T>>;
   parsed_type parsed = {};
   auto        result = std::from_chars(begin, end, parsed, base);
   if (result.ec != std::errc{} || result.ptr != end)

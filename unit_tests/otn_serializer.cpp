@@ -469,7 +469,7 @@ TEST_CASE("otn serializer: values by position", "[otn]")
   graph const value{
    1,
    {{1, node_kind::level_curve, {0, 0}, {}},
-     {2, node_kind::resample, {320, 0}, {{"Spacing", 2.5F}, {"Start Offset", 0}}}},
+     {2, node_kind::resample, {320, 0}, {{"Spacing", 2.5F}, {"Start Offset", 0.0F}}}},
    {{1, 2}}
   };
   CHECK(round_trip(value) == R"(struct Node { id, type, pos, params }

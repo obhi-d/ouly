@@ -27,12 +27,14 @@ public:
   {
     if (this != &other)
     {
+      // NOLINTNEXTLINE(cppcoreguidelines-owning-memory)
       delete[] std::exchange(data_, std::exchange(other.data_, nullptr));
     }
     return *this;
   }
   ~owned_array() noexcept
   {
+    // NOLINTNEXTLINE(cppcoreguidelines-owning-memory)
     delete[] data_;
   }
 
