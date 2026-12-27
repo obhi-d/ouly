@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
+#include "ouly/utility/detail/parse_number.hpp"
 #include "ouly/utility/user_config.hpp"
 #include <charconv>
 #include <concepts>
-#include <limits>
 #include <stdexcept>
 #include <string_view>
 #include <system_error>
@@ -33,21 +33,7 @@ namespace ouly
 template <std::floating_point T>
 void from_chars(std::string_view sv, T& value)
 {
-  using namespace std::string_view_literals;
-
-  if (sv == ".nan"sv || sv == "nan"sv)
-  {
-    value = std::numeric_limits<T>::quiet_NaN();
-  }
-  else if (sv == ".inf"sv || sv == "inf"sv)
-  {
-    value = std::numeric_limits<T>::infinity();
-  }
-  else if (sv == "-.inf"sv || sv == "-inf"sv)
-  {
-    value = -std::numeric_limits<T>::infinity();
-  }
-  else
+  if (!detail::parse_non_finite(sv, value))
   {
     const char* begin = sv.data();
     const char* end   = begin + sv.size();
@@ -72,46 +58,4 @@ void from_chars(std::string_view sv, T& value)
   }
 }
 
-template <std::integral T>
-void from_chars(std::string_view sv, T& value)
-{
-  using namespace std::string_view_literals;
-
-  constexpr int default_base = 10;
-  constexpr int base_16      = 16;
-  constexpr int base_8       = 8;
-
-  int base = default_base;
-  if (sv.starts_with("0x"sv))
-  {
-    base = base_16;
-    sv.remove_prefix(2);
-  }
-  else if (sv.starts_with("0"sv) && sv.size() > 1)
-  {
-    base = base_8;
-    sv.remove_prefix(1);
-  }
-
-  const char* begin = sv.data();
-  const char* end   = begin + sv.size();
-
-  if constexpr (ouly::detail::has_fast_float)
-  {
-    // Use fast_float for integral types if available.
-    auto result = fast_float::from_chars(begin, end, value, base);
-    if (result.ec != std::errc{} || result.ptr != end)
-    {
-      throw std::runtime_error("fast_float conversion error");
-    }
-  }
-  else
-  {
-    auto result = std::from_chars(begin, end, value, base);
-    if (result.ec != std::errc{} || result.ptr != end)
-    {
-      throw std::runtime_error("std::from_chars conversion error");
-    }
-  }
-}
 } // namespace ouly

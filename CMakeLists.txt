@@ -49,6 +49,7 @@ set(OULY_SOURCES
     "src/ouly/scheduler/v3/scheduler.cpp"
     "src/ouly/serializers/lite_yml_parser_context.cpp"
     "src/ouly/serializers/otn.cpp"
+    "src/ouly/utility/convert.cpp"
     "src/ouly/utility/string_utils.cpp"
 )
 

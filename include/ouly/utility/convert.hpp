@@ -2,12 +2,11 @@
 #pragma once
 #include "ouly/utility/user_config.hpp"
 
-#include "ouly/utility/from_chars.hpp"
+#include "ouly/utility/common.hpp"
+#include "ouly/utility/detail/parse_number.hpp"
 #include "ouly/utility/string_literal.hpp"
-#include <algorithm>
-#include <cctype>
-#include <charconv>
 #include <cstdint>
+#include <initializer_list>
 #include <limits>
 #include <memory>
 #include <string>
@@ -95,18 +94,8 @@ struct convert<std::string>
 template <>
 struct convert<std::unique_ptr<char[]>>
 {
-  static auto to_type(std::unique_ptr<char[]> const& ref) -> std::string_view
-  {
-    return ref ? std::string_view{ref.get()} : std::string_view{};
-  }
-
-  static auto from_type(std::unique_ptr<char[]>& ref, std::string_view v) -> void
-  {
-    // to_type() reads the buffer back as a C string, so it must be terminated
-    ref = std::make_unique<char[]>(v.size() + 1);
-    std::ranges::copy(v, ref.get());
-    ref[v.size()] = '\0';
-  }
+  OULY_API static auto to_type(std::unique_ptr<char[]> const& ref) -> std::string_view;
+  OULY_API static auto from_type(std::unique_ptr<char[]>& ref, std::string_view v) -> void;
 };
 
 template <>
@@ -289,7 +278,10 @@ struct to_upper
   constexpr static auto transform(std::string_view name) -> std::string
   {
     std::string result{name};
-    std::ranges::transform(result, result.begin(), toupper);
+    for (char& c : result)
+    {
+      c = toupper(c);
+    }
     return result;
   }
 };
@@ -301,7 +293,10 @@ struct to_lower
   constexpr static auto transform(std::string_view name) -> std::string
   {
     std::string result{name};
-    std::ranges::transform(result, result.begin(), tolower);
+    for (char& c : result)
+    {
+      c = tolower(c);
+    }
     return result;
   }
 };

@@ -1,20 +1,23 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
-#include "ouly/utility/from_chars.hpp"
+#include "ouly/utility/detail/parse_number.hpp"
 #include <algorithm>
 #include <any>
 #include <charconv>
 #include <concepts>
 #include <cstdint>
 #include <optional>
-#include <ranges>
-#include <sstream>
 #include <string>
 #include <string_view>
+#include <system_error>
 #include <type_traits>
-#include <variant>
 #include <vector>
+
+#ifndef __cpp_lib_to_chars
+// No floating point std::from_chars
+#include "ouly/utility/from_chars.hpp"
+#endif
 
 /**
  * @file program_args.hpp
@@ -520,13 +523,40 @@ private:
     V numeric{};
     try
     {
-      from_chars(sv, numeric);
+      if constexpr (std::floating_point<V>)
+      {
+        if (!parse_float(sv, numeric))
+        {
+          return {};
+        }
+      }
+      else
+      {
+        from_chars(sv, numeric);
+      }
     }
     catch (...)
     {
       return {};
     }
     return numeric;
+  }
+
+  template <std::floating_point V>
+  static auto parse_float(std::string_view text, V& value) -> bool
+  {
+#ifdef __cpp_lib_to_chars
+    if (detail::parse_non_finite(text, value))
+    {
+      return true;
+    }
+    char const* const end    = text.data() + text.size();
+    auto const        result = std::from_chars(text.data(), end, value);
+    return result.ec == std::errc{} && result.ptr == end;
+#else
+    from_chars(text, value);
+    return true;
+#endif
   }
 
   template <ProgramArgBoolType V>
