@@ -9,6 +9,13 @@ by the git history.
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- **OTN**: a small text data language, specified in ``docs/otn.md``. ``ouly::otn::to_string`` and
+  ``from_string`` (``ouly/serializers/otn.hpp``) use the same reflection as ``ouly::yml``;
+  ``ouly/dsl/otn.hpp`` has the event reader and the writer underneath.
+
 Changed
 ~~~~~~~
 

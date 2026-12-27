@@ -51,6 +51,27 @@ YAML
    :project: OULY
    :members:
 
+OTN
+---
+
+The language is specified in ``docs/otn.md``.
+
+``#include <ouly/serializers/otn.hpp>``
+
+.. doxygenclass:: ouly::otn::type_registry
+   :project: OULY
+   :members:
+
+``#include <ouly/dsl/otn.hpp>``
+
+.. doxygenclass:: ouly::otn::reader
+   :project: OULY
+   :members:
+
+.. doxygenclass:: ouly::otn::writer
+   :project: OULY
+   :members:
+
 Customization
 -------------
 

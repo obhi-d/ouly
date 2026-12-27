@@ -672,7 +672,7 @@
 </li>
       <li><a href="api_reference/allocators.html#_CPPv4I_23CoalescingMemoryManager00EN4ouly26coalescing_arena_allocator8allocateE13ca_allocation9size_typeR1M9Alignment9Dedicated">ouly::coalescing_arena_allocator::allocate (C++ function)</a>, <a href="api_reference/allocators.html#_CPPv4I_23CoalescingMemoryManagerEN4ouly26coalescing_arena_allocator8allocateE13ca_allocation9size_typeR1M21ca_allocation_options">[1]</a>
 </li>
-      <li><a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocator26coalescing_arena_allocatorE9size_type">ouly::coalescing_arena_allocator::coalescing_arena_allocator (C++ function)</a>, <a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocator26coalescing_arena_allocatorEv">[1]</a>
+      <li><a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocator26coalescing_arena_allocatorE9size_type">ouly::coalescing_arena_allocator::coalescing_arena_allocator (C++ function)</a>, <a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocator26coalescing_arena_allocatorERK26coalescing_arena_allocator">[1]</a>, <a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocator26coalescing_arena_allocatorERR26coalescing_arena_allocator">[2]</a>, <a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocator26coalescing_arena_allocatorEv">[3]</a>
 </li>
       <li><a href="api_reference/allocators.html#_CPPv4I_23CoalescingMemoryManagerEN4ouly26coalescing_arena_allocator10deallocateEv13allocation_idR1M">ouly::coalescing_arena_allocator::deallocate (C++ function)</a>
 </li>
@@ -698,6 +698,8 @@
 </li>
       <li><a href="api_reference/allocators.html#_CPPv4NK4ouly26coalescing_arena_allocator13is_relocatingE13allocation_id">ouly::coalescing_arena_allocator::is_relocating (C++ function)</a>
 </li>
+      <li><a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocatoraSERK26coalescing_arena_allocator">ouly::coalescing_arena_allocator::operator= (C++ function)</a>, <a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocatoraSERR26coalescing_arena_allocator">[1]</a>
+</li>
       <li><a href="api_reference/allocators.html#_CPPv4I_23CoalescingMemoryManager_28CoalescingRelocationExecutorEN4ouly26coalescing_arena_allocator19process_completionsE16ca_defrag_resultR1MR1E">ouly::coalescing_arena_allocator::process_completions (C++ function)</a>
 </li>
       <li><a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocator14set_arena_sizeE9size_type">ouly::coalescing_arena_allocator::set_arena_size (C++ function)</a>
@@ -715,6 +717,8 @@
       <li><a href="api_reference/allocators.html#_CPPv4I_23CoalescingMemoryManagerEN4ouly26coalescing_arena_allocator14try_deallocateEb13allocation_idR1M">ouly::coalescing_arena_allocator::try_deallocate (C++ function)</a>
 </li>
       <li><a href="api_reference/allocators.html#_CPPv4NK4ouly26coalescing_arena_allocator18validate_integrityEv">ouly::coalescing_arena_allocator::validate_integrity (C++ function)</a>
+</li>
+      <li><a href="api_reference/allocators.html#_CPPv4N4ouly26coalescing_arena_allocatorD0Ev">ouly::coalescing_arena_allocator::~coalescing_arena_allocator (C++ function)</a>
 </li>
       <li><a href="api_reference/containers.html#_CPPv4I00EN4ouly16concurrent_queueE">ouly::concurrent_queue (C++ class)</a>
 </li>
@@ -1384,8 +1388,6 @@
 </li>
       <li><a href="api_reference/utility.html#_CPPv4N4ouly13intrusive_ptr4swapER13intrusive_ptr">ouly::intrusive_ptr::swap (C++ function)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/utility.html#_CPPv4NK4ouly13intrusive_ptr9use_countEv">ouly::intrusive_ptr::use_count (C++ function)</a>
 </li>
       <li><a href="api_reference/utility.html#_CPPv4N4ouly13intrusive_ptrD0Ev">ouly::intrusive_ptr::~intrusive_ptr (C++ function)</a>
@@ -1418,6 +1420,8 @@
 </li>
       <li><a href="api_reference/allocators.html#_CPPv4I0EN4ouly16linear_allocator7reallocE7address7address9size_type9size_type9Alignment">ouly::linear_allocator::realloc (C++ function)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/allocators.html#_CPPv4N4ouly16linear_allocator9size_typeE">ouly::linear_allocator::size_type (C++ type)</a>
 </li>
       <li><a href="api_reference/allocators.html#_CPPv4N4ouly16linear_allocator10statisticsE">ouly::linear_allocator::statistics (C++ type)</a>
@@ -1563,6 +1567,72 @@
       <li><a href="api_reference/allocators.html#_CPPv4N4ouly11object_pool20underlying_allocatorE">ouly::object_pool::underlying_allocator (C++ type)</a>
 </li>
       <li><a href="api_reference/allocators.html#_CPPv4N4ouly11object_poolD0Ev">ouly::object_pool::~object_pool (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6readerE">ouly::otn::reader (C++ class)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4NK4ouly3otn6reader7currentEv">ouly::otn::reader::current (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4NK4ouly3otn6reader6expectE10event_type">ouly::otn::reader::expect (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4NK4ouly3otn6reader4failENSt11string_viewE">ouly::otn::reader::fail (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6reader4nextEv">ouly::otn::reader::next (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6reader9next_itemEv">ouly::otn::reader::next_item (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6readeraSERK6reader">ouly::otn::reader::operator= (C++ function)</a>, <a href="api_reference/serializers.html#_CPPv4N4ouly3otn6readeraSERR6reader">[1]</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6reader6readerENSt11string_viewE12warning_sink">ouly::otn::reader::reader (C++ function)</a>, <a href="api_reference/serializers.html#_CPPv4N4ouly3otn6reader6readerERK6reader">[1]</a>, <a href="api_reference/serializers.html#_CPPv4N4ouly3otn6reader6readerERR6reader">[2]</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6reader9set_typesEPKN4ouly6detail14otn_type_tableE">ouly::otn::reader::set_types (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6reader4skipEv">ouly::otn::reader::skip (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4NK4ouly3otn6reader5typesEv">ouly::otn::reader::types (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4NK4ouly3otn6reader4warnE8positionNSt11string_viewE">ouly::otn::reader::warn (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6readerD0Ev">ouly::otn::reader::~reader (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4I0EN4ouly3otn13type_registryE">ouly::otn::type_registry (C++ class)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4I0EN4ouly3otn13type_registry4bindEvNSt11string_viewE">ouly::otn::type_registry::bind (C++ function)</a>, <a href="api_reference/serializers.html#_CPPv4I0EN4ouly3otn13type_registry4bindEvNSt11string_viewEN4ouly7type_idE">[1]</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writerE">ouly::otn::writer (C++ class)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer11begin_arrayEv">ouly::otn::writer::begin_array (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer12begin_objectENSt11string_viewE">ouly::otn::writer::begin_object (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer7booleanEb">ouly::otn::writer::boolean (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer7declareENSt11string_viewENSt4spanIKNSt11string_viewEEE">ouly::otn::writer::declare (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer9end_arrayEv">ouly::otn::writer::end_array (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer10end_objectEv">ouly::otn::writer::end_object (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer3keyENSt11string_viewE">ouly::otn::writer::key (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer4nullEv">ouly::otn::writer::null (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4I_NSt8integralEEN4ouly3otn6writer6numberEv1T">ouly::otn::writer::number (C++ function)</a>, <a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer6numberEd">[1]</a>, <a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer6numberEf">[2]</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writeraSERK6writer">ouly::otn::writer::operator= (C++ function)</a>, <a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writeraSERR6writer">[1]</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer9set_typesEPKN4ouly6detail14otn_type_tableE">ouly::otn::writer::set_types (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4NK4ouly3otn6writer3strEv">ouly::otn::writer::str (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer6stringENSt11string_viewE">ouly::otn::writer::string (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4NK4ouly3otn6writer5typesEv">ouly::otn::writer::types (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer4wordENSt11string_viewE">ouly::otn::writer::word (C++ function)</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer6writerERK6writer">ouly::otn::writer::writer (C++ function)</a>, <a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer6writerERR6writer">[1]</a>, <a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writer6writerEv">[2]</a>
+</li>
+      <li><a href="api_reference/serializers.html#_CPPv4N4ouly3otn6writerD0Ev">ouly::otn::writer::~writer (C++ function)</a>
 </li>
       <li><a href="api_reference/scheduler.html#_CPPv4I00_11TaskContext0EN4ouly12parallel_forEv1LRR4FwItRK2WC6Traits">ouly::parallel_for (C++ function)</a>
 </li>
@@ -2424,7 +2494,7 @@
 </li>
       <li><a href="api_reference/scheduler.html#_CPPv4N4ouly2v19scheduler12context_typeE">ouly::v1::scheduler::context_type (C++ type)</a>
 </li>
-      <li><a href="api_reference/scheduler.html#_CPPv4I0EN4ouly2v19scheduler22cooperative_wait_untilEv9worker_idRR4Done">ouly::v1::scheduler::cooperative_wait_until (C++ function)</a>
+      <li><a href="api_reference/scheduler.html#_CPPv4I0EN4ouly2v19scheduler22cooperative_wait_untilEv9worker_id4Done">ouly::v1::scheduler::cooperative_wait_until (C++ function)</a>
 </li>
       <li><a href="api_reference/scheduler.html#_CPPv4N4ouly2v19scheduler12create_groupE12workgroup_id8uint32_t8uint32_t8uint32_t">ouly::v1::scheduler::create_group (C++ function)</a>, <a href="api_reference/scheduler.html#_CPPv4N4ouly2v19scheduler12create_groupE8uint32_t8uint32_t8uint32_t">[1]</a>
 </li>

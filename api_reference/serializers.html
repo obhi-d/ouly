@@ -68,6 +68,12 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0_NSt6endianEEN4ouly20stream_type_registryE"><code class="docutils literal notranslate"><span class="pre">ouly::stream_type_registry</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#otn">OTN</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN4ouly3otn13type_registryE"><code class="docutils literal notranslate"><span class="pre">ouly::otn::type_registry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4ouly3otn6readerE"><code class="docutils literal notranslate"><span class="pre">ouly::otn::reader</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4ouly3otn6writerE"><code class="docutils literal notranslate"><span class="pre">ouly::otn::writer</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#customization">Customization</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN4ouly7convertE"><code class="docutils literal notranslate"><span class="pre">ouly::convert</span></code></a></li>
 </ul>
@@ -521,6 +527,296 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4ouly20stream_type_registry11write_valueENSt8uint32_tERKN4ouly3anyER13binary_output">
 <span id="_CPPv3N4ouly20stream_type_registry11write_valueENSt8uint32_tERKN4ouly3anyER13binary_output"></span><span id="_CPPv2N4ouly20stream_type_registry11write_valueENSt8uint32_tERKN4ouly3anyER13binary_output"></span><span id="ouly::stream_type_registry::write_value__std::uint32_t.ouly::anyCR.binary_outputR"></span><span class="target" id="classouly_1_1stream__type__registry_1a80e8244f267a12860c34e85d1e0f116c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_value</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">type</span></span>, <span class="n"><span class="pre">ouly</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">any</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">storage</span></span>, <span class="n"><span class="pre">binary_output</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">stream</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N4ouly20stream_type_registry11write_valueENSt8uint32_tERKN4ouly3anyER13binary_output" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="otn">
+<h2>OTN<a class="headerlink" href="#otn" title="Link to this heading"></a></h2>
+<p>The language is specified in <code class="docutils literal notranslate"><span class="pre">docs/otn.md</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">#include</span> <span class="pre">&lt;ouly/serializers/otn.hpp&gt;</span></code></p>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN4ouly3otn13type_registryE">
+<span id="_CPPv3I0EN4ouly3otn13type_registryE"></span><span id="_CPPv2I0EN4ouly3otn13type_registryE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Config</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">ouly</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">&lt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classouly_1_1otn_1_1type__registry"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type_registry</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">ouly</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">otn_type_table</span></span><a class="headerlink" href="#_CPPv4I0EN4ouly3otn13type_registryE" title="Link to this definition"></a><br /></dt>
+<dd><p>The types an ouly::runtime_type may hold, each under the tag that names it in the text. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Config</strong> – The serialization configuration, the same as in the from_string and to_string calls </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN4ouly3otn13type_registry4bindEvNSt11string_viewE">
+<span id="_CPPv3I0EN4ouly3otn13type_registry4bindENSt11string_viewE"></span><span id="_CPPv2I0EN4ouly3otn13type_registry4bindENSt11string_viewE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classouly_1_1otn_1_1type__registry_1a91833fc97d62a7c0f73b057adcb2e074"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bind</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN4ouly3otn13type_registry4bindEvNSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN4ouly3otn13type_registry4bindEvNSt11string_viewEN4ouly7type_idE">
+<span id="_CPPv3I0EN4ouly3otn13type_registry4bindENSt11string_viewEN4ouly7type_idE"></span><span id="_CPPv2I0EN4ouly3otn13type_registry4bindENSt11string_viewEN4ouly7type_idE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classouly_1_1otn_1_1type__registry_1a24037bef88ef4994a82dd9e225f6b95c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bind</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <span class="n"><span class="pre">ouly</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">type_id</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN4ouly3otn13type_registry4bindEvNSt11string_viewEN4ouly7type_idE" title="Link to this definition"></a><br /></dt>
+<dd><p>Binds a type to a name and to the id that a runtime_type stores. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – when the name cannot be a tag, or when the name or the id is taken </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">#include</span> <span class="pre">&lt;ouly/dsl/otn.hpp&gt;</span></code></p>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6readerE">
+<span id="_CPPv3N4ouly3otn6readerE"></span><span id="_CPPv2N4ouly3otn6readerE"></span><span id="ouly::otn::reader"></span><span class="target" id="classouly_1_1otn_1_1reader"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reader</span></span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6readerE" title="Link to this definition"></a><br /></dt>
+<dd><p>Pull reader: every call to <a class="reference internal" href="#classouly_1_1otn_1_1reader_1a1dadb5ea1527d6fd13b28816ad4bb837"><span class="std std-ref">next()</span></a> returns the next event of the document. </p>
+<p>It checks the syntax and resolves values given by position to the names of their <code class="docutils literal notranslate"><span class="pre">struct</span></code> line. Checks that need the type, such as a name given twice, are left to the caller.</p>
+<p>The document itself is an object: it is the current event of a new reader and ends with event_type::end_of_document. The text must outlive the reader.</p>
+<em>Usage Example:</em><div class="highlight-cpp notranslate" id="classouly_1_1otn_1_1reader_1autotoc_md0"><div class="highlight"><pre><span></span><span class="n">ouly</span><span class="o">::</span><span class="n">otn</span><span class="o">::</span><span class="n">reader</span><span class="w"> </span><span class="nf">in</span><span class="p">(</span><span class="n">text</span><span class="p">);</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="p">.</span><span class="n">next_item</span><span class="p">())</span>
+<span class="p">{</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="p">.</span><span class="n">current</span><span class="p">().</span><span class="n">key_</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"nodes"</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">in</span><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="n">ouly</span><span class="o">::</span><span class="n">otn</span><span class="o">::</span><span class="n">event_type</span><span class="o">::</span><span class="n">begin_array</span><span class="p">);</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="p">.</span><span class="n">next_item</span><span class="p">())</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="n">read_node</span><span class="p">(</span><span class="n">in</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="k">else</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">in</span><span class="p">.</span><span class="n">skip</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6reader6readerENSt11string_viewE12warning_sink">
+<span id="_CPPv3N4ouly3otn6reader6readerENSt11string_viewE12warning_sink"></span><span id="_CPPv2N4ouly3otn6reader6readerENSt11string_viewE12warning_sink"></span><span id="ouly::otn::reader::reader__std::string_view.warning_sink"></span><span class="target" id="classouly_1_1otn_1_1reader_1a56ed18ec899243fcf01d34ca6d76d9de"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reader</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">text</span></span>, <span class="n"><span class="pre">warning_sink</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">warn</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6reader6readerENSt11string_viewE12warning_sink" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6readerD0Ev">
+<span id="_CPPv3N4ouly3otn6readerD0Ev"></span><span id="_CPPv2N4ouly3otn6readerD0Ev"></span><span id="ouly::otn::reader::~reader"></span><span class="target" id="classouly_1_1otn_1_1reader_1aeb021c7809579477e3cbd6c4d923115c"></span><span class="sig-name descname"><span class="n"><span class="pre">~reader</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6readerD0Ev" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6reader6readerERK6reader">
+<span id="_CPPv3N4ouly3otn6reader6readerERK6reader"></span><span id="_CPPv2N4ouly3otn6reader6readerERK6reader"></span><span id="ouly::otn::reader::reader__readerCR"></span><span class="target" id="classouly_1_1otn_1_1reader_1a895b54633a45252e73bfccf764f55c68"></span><span class="sig-name descname"><span class="n"><span class="pre">reader</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4ouly3otn6reader6readerERK6reader" title="ouly::otn::reader::reader"><span class="n"><span class="pre">reader</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6reader6readerERK6reader" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6reader6readerERR6reader">
+<span id="_CPPv3N4ouly3otn6reader6readerERR6reader"></span><span id="_CPPv2N4ouly3otn6reader6readerERR6reader"></span><span id="ouly::otn::reader::reader__readerRR"></span><span class="target" id="classouly_1_1otn_1_1reader_1ade71b8f260a454c663d83b2897dcd157"></span><span class="sig-name descname"><span class="n"><span class="pre">reader</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4ouly3otn6reader6readerERR6reader" title="ouly::otn::reader::reader"><span class="n"><span class="pre">reader</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6reader6readerERR6reader" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6readeraSERK6reader">
+<span id="_CPPv3N4ouly3otn6readeraSERK6reader"></span><span id="_CPPv2N4ouly3otn6readeraSERK6reader"></span><span id="ouly::otn::reader::assign-operator__readerCR"></span><span class="target" id="classouly_1_1otn_1_1reader_1a3510df5b09d06b5676cadc89a2452c11"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4ouly3otn6readerE" title="ouly::otn::reader"><span class="n"><span class="pre">reader</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4ouly3otn6readerE" title="ouly::otn::reader"><span class="n"><span class="pre">reader</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6readeraSERK6reader" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6readeraSERR6reader">
+<span id="_CPPv3N4ouly3otn6readeraSERR6reader"></span><span id="_CPPv2N4ouly3otn6readeraSERR6reader"></span><span id="ouly::otn::reader::assign-operator__readerRR"></span><span class="target" id="classouly_1_1otn_1_1reader_1acee23fb5c9b5d3fdc00ce35de06d8f02"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4ouly3otn6readerE" title="ouly::otn::reader"><span class="n"><span class="pre">reader</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4ouly3otn6readerE" title="ouly::otn::reader"><span class="n"><span class="pre">reader</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6readeraSERR6reader" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4ouly3otn6reader7currentEv">
+<span id="_CPPv3NK4ouly3otn6reader7currentEv"></span><span id="_CPPv2NK4ouly3otn6reader7currentEv"></span><span id="ouly::otn::reader::currentC"></span><span class="target" id="classouly_1_1otn_1_1reader_1a83437705d554e355d8e4c12c0e44a765"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">current</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">event</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><a class="headerlink" href="#_CPPv4NK4ouly3otn6reader7currentEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6reader4nextEv">
+<span id="_CPPv3N4ouly3otn6reader4nextEv"></span><span id="_CPPv2N4ouly3otn6reader4nextEv"></span><span id="ouly::otn::reader::next"></span><span class="target" id="classouly_1_1otn_1_1reader_1a1dadb5ea1527d6fd13b28816ad4bb837"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">next</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">event</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6reader4nextEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Reads one event. After the end of the document it keeps returning that end. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6reader9next_itemEv">
+<span id="_CPPv3N4ouly3otn6reader9next_itemEv"></span><span id="_CPPv2N4ouly3otn6reader9next_itemEv"></span><span id="ouly::otn::reader::next_item"></span><span class="target" id="classouly_1_1otn_1_1reader_1a21ca276a4cbe606295bb0aaf36ec279c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">next_item</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6reader9next_itemEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Reads one event of the innermost open object or array. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>false when that object, array or document has ended </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6reader4skipEv">
+<span id="_CPPv3N4ouly3otn6reader4skipEv"></span><span id="_CPPv2N4ouly3otn6reader4skipEv"></span><span id="ouly::otn::reader::skip"></span><span class="target" id="classouly_1_1otn_1_1reader_1ac27049fd075663662e3dfccdbd592c53"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">skip</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6reader4skipEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Skips the rest of the current value: up to its end for an object or an array, nothing for any other value. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4ouly3otn6reader6expectE10event_type">
+<span id="_CPPv3NK4ouly3otn6reader6expectE10event_type"></span><span id="_CPPv2NK4ouly3otn6reader6expectE10event_type"></span><span id="ouly::otn::reader::expect__event_typeC"></span><span class="target" id="classouly_1_1otn_1_1reader_1a287d0dda16d4a590c819845a825ecbe6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">expect</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">event_type</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">type</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4ouly3otn6reader6expectE10event_type" title="Link to this definition"></a><br /></dt>
+<dd><p>Fails unless the current event has this type. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4ouly3otn6reader4failENSt11string_viewE">
+<span id="_CPPv3NK4ouly3otn6reader4failENSt11string_viewE"></span><span id="_CPPv2NK4ouly3otn6reader4failENSt11string_viewE"></span><span id="ouly::otn::reader::fail__std::string_viewC"></span><span class="target" id="classouly_1_1otn_1_1reader_1a43124d00c5c55c86e81d086af403dd01"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fail</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">message</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4ouly3otn6reader4failENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Throws an error placed at the current value. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4ouly3otn6reader4warnE8positionNSt11string_viewE">
+<span id="_CPPv3NK4ouly3otn6reader4warnE8positionNSt11string_viewE"></span><span id="_CPPv2NK4ouly3otn6reader4warnE8positionNSt11string_viewE"></span><span id="ouly::otn::reader::warn__position.std::string_viewC"></span><span class="target" id="classouly_1_1otn_1_1reader_1a8a55b1d3b43deb341c6a44d59ed92b94"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">warn</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">position</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">where</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">message</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4ouly3otn6reader4warnE8positionNSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6reader9set_typesEPKN4ouly6detail14otn_type_tableE">
+<span id="_CPPv3N4ouly3otn6reader9set_typesEPKN4ouly6detail14otn_type_tableE"></span><span id="_CPPv2N4ouly3otn6reader9set_typesEPKN4ouly6detail14otn_type_tableE"></span><span id="ouly::otn::reader::set_types__ouly::detail::otn_type_tableCP"></span><span class="target" id="classouly_1_1otn_1_1reader_1acbc6a67a12ffb620a9af552d5d4a81ee"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_types</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">ouly</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">otn_type_table</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">types</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6reader9set_typesEPKN4ouly6detail14otn_type_tableE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the names of the types a runtime_type may hold. The table must outlive the reader. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4ouly3otn6reader5typesEv">
+<span id="_CPPv3NK4ouly3otn6reader5typesEv"></span><span id="_CPPv2NK4ouly3otn6reader5typesEv"></span><span id="ouly::otn::reader::typesC"></span><span class="target" id="classouly_1_1otn_1_1reader_1a10b493585e462aa96bcae527381fdba7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">types</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">ouly</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">otn_type_table</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">*</span></span><a class="headerlink" href="#_CPPv4NK4ouly3otn6reader5typesEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writerE">
+<span id="_CPPv3N4ouly3otn6writerE"></span><span id="_CPPv2N4ouly3otn6writerE"></span><span id="ouly::otn::writer"></span><span class="target" id="classouly_1_1otn_1_1writer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">writer</span></span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6writerE" title="Link to this definition"></a><br /></dt>
+<dd><p>Deterministic writer: the same calls always give the same text. </p>
+<p>Containers that fit go on one line; longer ones, and arrays of objects, put each item on its own line. Values without a name must come before the named ones, inside an object whose tag was declared.</p>
+<em>Usage Example:</em><div class="highlight-cpp notranslate" id="classouly_1_1otn_1_1writer_1autotoc_md1"><div class="highlight"><pre><span></span><span class="n">ouly</span><span class="o">::</span><span class="n">otn</span><span class="o">::</span><span class="n">writer</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="n">out</span><span class="p">.</span><span class="n">key</span><span class="p">(</span><span class="s">"offset"</span><span class="p">);</span>
+<span class="n">out</span><span class="p">.</span><span class="n">begin_array</span><span class="p">();</span>
+<span class="n">out</span><span class="p">.</span><span class="n">number</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="n">out</span><span class="p">.</span><span class="n">number</span><span class="p">(</span><span class="mf">2.5F</span><span class="p">);</span>
+<span class="n">out</span><span class="p">.</span><span class="n">end_array</span><span class="p">();</span>
+<span class="n">out</span><span class="p">.</span><span class="n">str</span><span class="p">();</span><span class="w"> </span><span class="c1">// offset = [1, 2.5]</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer6writerEv">
+<span id="_CPPv3N4ouly3otn6writer6writerEv"></span><span id="_CPPv2N4ouly3otn6writer6writerEv"></span><span id="ouly::otn::writer::writer"></span><span class="target" id="classouly_1_1otn_1_1writer_1a77a7c0a547166f179fa3bfc2bce8ef57"></span><span class="sig-name descname"><span class="n"><span class="pre">writer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer6writerEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writerD0Ev">
+<span id="_CPPv3N4ouly3otn6writerD0Ev"></span><span id="_CPPv2N4ouly3otn6writerD0Ev"></span><span id="ouly::otn::writer::~writer"></span><span class="target" id="classouly_1_1otn_1_1writer_1af054807a83bea27cfb49721bf85cfc9f"></span><span class="sig-name descname"><span class="n"><span class="pre">~writer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6writerD0Ev" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer6writerERK6writer">
+<span id="_CPPv3N4ouly3otn6writer6writerERK6writer"></span><span id="_CPPv2N4ouly3otn6writer6writerERK6writer"></span><span id="ouly::otn::writer::writer__writerCR"></span><span class="target" id="classouly_1_1otn_1_1writer_1a59362f788c4fd0a91a172b069245fc0e"></span><span class="sig-name descname"><span class="n"><span class="pre">writer</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4ouly3otn6writer6writerERK6writer" title="ouly::otn::writer::writer"><span class="n"><span class="pre">writer</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer6writerERK6writer" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer6writerERR6writer">
+<span id="_CPPv3N4ouly3otn6writer6writerERR6writer"></span><span id="_CPPv2N4ouly3otn6writer6writerERR6writer"></span><span id="ouly::otn::writer::writer__writerRR"></span><span class="target" id="classouly_1_1otn_1_1writer_1ab1fc48b44e4219fda630abb4dbaa0633"></span><span class="sig-name descname"><span class="n"><span class="pre">writer</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4ouly3otn6writer6writerERR6writer" title="ouly::otn::writer::writer"><span class="n"><span class="pre">writer</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer6writerERR6writer" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writeraSERK6writer">
+<span id="_CPPv3N4ouly3otn6writeraSERK6writer"></span><span id="_CPPv2N4ouly3otn6writeraSERK6writer"></span><span id="ouly::otn::writer::assign-operator__writerCR"></span><span class="target" id="classouly_1_1otn_1_1writer_1a9e10da460f3e621bf645ec747522ec82"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4ouly3otn6writerE" title="ouly::otn::writer"><span class="n"><span class="pre">writer</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4ouly3otn6writerE" title="ouly::otn::writer"><span class="n"><span class="pre">writer</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6writeraSERK6writer" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writeraSERR6writer">
+<span id="_CPPv3N4ouly3otn6writeraSERR6writer"></span><span id="_CPPv2N4ouly3otn6writeraSERR6writer"></span><span id="ouly::otn::writer::assign-operator__writerRR"></span><span class="target" id="classouly_1_1otn_1_1writer_1af38839ae6bd8e0c8a020edcb385e2df9"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4ouly3otn6writerE" title="ouly::otn::writer"><span class="n"><span class="pre">writer</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4ouly3otn6writerE" title="ouly::otn::writer"><span class="n"><span class="pre">writer</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6writeraSERR6writer" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer7declareENSt11string_viewENSt4spanIKNSt11string_viewEEE">
+<span id="_CPPv3N4ouly3otn6writer7declareENSt11string_viewENSt4spanIKNSt11string_viewEEE"></span><span id="_CPPv2N4ouly3otn6writer7declareENSt11string_viewENSt4spanIKNSt11string_viewEEE"></span><span id="ouly::otn::writer::declare__std::string_view.std::span:std::string_viewC:"></span><span class="target" id="classouly_1_1otn_1_1writer_1a816eaf0fc03332738c7aa31620d1d2d6"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">declare</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fields</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer7declareENSt11string_viewENSt4spanIKNSt11string_viewEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds a <code class="docutils literal notranslate"><span class="pre">struct</span></code> line, once per name. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true when an object tagged <code class="docutils literal notranslate"><span class="pre">name</span></code> may give the values of these fields by position; false when the name already stands for other fields, or when the language cannot declare them </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer12begin_objectENSt11string_viewE">
+<span id="_CPPv3N4ouly3otn6writer12begin_objectENSt11string_viewE"></span><span id="_CPPv2N4ouly3otn6writer12begin_objectENSt11string_viewE"></span><span id="ouly::otn::writer::begin_object__std::string_view"></span><span class="target" id="classouly_1_1otn_1_1writer_1a46d2bffba1e5f13d8b09d33e9f1ed546"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin_object</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tag</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer12begin_objectENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer10end_objectEv">
+<span id="_CPPv3N4ouly3otn6writer10end_objectEv"></span><span id="_CPPv2N4ouly3otn6writer10end_objectEv"></span><span id="ouly::otn::writer::end_object"></span><span class="target" id="classouly_1_1otn_1_1writer_1aa3bcc77ac75ab52d7d4ed0bf8faf4e39"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end_object</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer10end_objectEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer11begin_arrayEv">
+<span id="_CPPv3N4ouly3otn6writer11begin_arrayEv"></span><span id="_CPPv2N4ouly3otn6writer11begin_arrayEv"></span><span id="ouly::otn::writer::begin_array"></span><span class="target" id="classouly_1_1otn_1_1writer_1ad32a1b0b0076ec1f1a7eff5ac120cdf4"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin_array</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer11begin_arrayEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer9end_arrayEv">
+<span id="_CPPv3N4ouly3otn6writer9end_arrayEv"></span><span id="_CPPv2N4ouly3otn6writer9end_arrayEv"></span><span id="ouly::otn::writer::end_array"></span><span class="target" id="classouly_1_1otn_1_1writer_1a51e0a02c6795aef6e502051b64977c35"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end_array</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer9end_arrayEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer3keyENSt11string_viewE">
+<span id="_CPPv3N4ouly3otn6writer3keyENSt11string_viewE"></span><span id="_CPPv2N4ouly3otn6writer3keyENSt11string_viewE"></span><span id="ouly::otn::writer::key__std::string_view"></span><span class="target" id="classouly_1_1otn_1_1writer_1a1616a26007a1e8152c7c060d1f34ce97"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">key</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer3keyENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Starts a named item, in an object or at the root. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer6stringENSt11string_viewE">
+<span id="_CPPv3N4ouly3otn6writer6stringENSt11string_viewE"></span><span id="_CPPv2N4ouly3otn6writer6stringENSt11string_viewE"></span><span id="ouly::otn::writer::string__std::string_view"></span><span class="target" id="classouly_1_1otn_1_1writer_1aaddc7dd8c4bbb2ca7764d34c4a2bc566"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">string</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">text</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer6stringENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer4wordENSt11string_viewE">
+<span id="_CPPv3N4ouly3otn6writer4wordENSt11string_viewE"></span><span id="_CPPv2N4ouly3otn6writer4wordENSt11string_viewE"></span><span id="ouly::otn::writer::word__std::string_view"></span><span class="target" id="classouly_1_1otn_1_1writer_1a43618475797c59b7cd859617cb67ed8e"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">word</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer4wordENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Writes a name, such as an enum value: without quotes when the language allows it. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer7booleanEb">
+<span id="_CPPv3N4ouly3otn6writer7booleanEb"></span><span id="_CPPv2N4ouly3otn6writer7booleanEb"></span><span id="ouly::otn::writer::boolean__b"></span><span class="target" id="classouly_1_1otn_1_1writer_1af64c17c10622186d737aa5fa8538291b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">boolean</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer7booleanEb" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer4nullEv">
+<span id="_CPPv3N4ouly3otn6writer4nullEv"></span><span id="_CPPv2N4ouly3otn6writer4nullEv"></span><span id="ouly::otn::writer::null"></span><span class="target" id="classouly_1_1otn_1_1writer_1a6225a507a33acc7f12a042f36df98590"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">null</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer4nullEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer6numberEf">
+<span id="_CPPv3N4ouly3otn6writer6numberEf"></span><span id="_CPPv2N4ouly3otn6writer6numberEf"></span><span id="ouly::otn::writer::number__float"></span><span class="target" id="classouly_1_1otn_1_1writer_1a63c1c3959b1863bd0f2df13f9d19281e"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">number</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer6numberEf" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer6numberEd">
+<span id="_CPPv3N4ouly3otn6writer6numberEd"></span><span id="_CPPv2N4ouly3otn6writer6numberEd"></span><span id="ouly::otn::writer::number__double"></span><span class="target" id="classouly_1_1otn_1_1writer_1a9334880667f274bd33d07956a79716db"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">number</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer6numberEd" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_NSt8integralEEN4ouly3otn6writer6numberEv1T">
+<span id="_CPPv3I_NSt8integralEEN4ouly3otn6writer6numberE1T"></span><span id="_CPPv2I_NSt8integralEEN4ouly3otn6writer6numberE1T"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">integral</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classouly_1_1otn_1_1writer_1a3cd876601839d8ea28c73234da49b0dd"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">number</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_NSt8integralEEN4ouly3otn6writer6numberEv1T" title="ouly::otn::writer::number::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_NSt8integralEEN4ouly3otn6writer6numberEv1T" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4ouly3otn6writer3strEv">
+<span id="_CPPv3NK4ouly3otn6writer3strEv"></span><span id="_CPPv2NK4ouly3otn6writer3strEv"></span><span id="ouly::otn::writer::strC"></span><span class="target" id="classouly_1_1otn_1_1writer_1a6eaed0c0daaafce78c9cfa3f506dff23"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">str</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><a class="headerlink" href="#_CPPv4NK4ouly3otn6writer3strEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The document: the <code class="docutils literal notranslate"><span class="pre">struct</span></code> lines, then the fields. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4ouly3otn6writer9set_typesEPKN4ouly6detail14otn_type_tableE">
+<span id="_CPPv3N4ouly3otn6writer9set_typesEPKN4ouly6detail14otn_type_tableE"></span><span id="_CPPv2N4ouly3otn6writer9set_typesEPKN4ouly6detail14otn_type_tableE"></span><span id="ouly::otn::writer::set_types__ouly::detail::otn_type_tableCP"></span><span class="target" id="classouly_1_1otn_1_1writer_1ae5b9e728ae5bb3d25d344a8fa3e44cf2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_types</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">ouly</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">otn_type_table</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">types</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N4ouly3otn6writer9set_typesEPKN4ouly6detail14otn_type_tableE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the names of the types a runtime_type may hold. The table must outlive the writer. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4ouly3otn6writer5typesEv">
+<span id="_CPPv3NK4ouly3otn6writer5typesEv"></span><span id="_CPPv2NK4ouly3otn6writer5typesEv"></span><span id="ouly::otn::writer::typesC"></span><span class="target" id="classouly_1_1otn_1_1writer_1a814cb0dbd54bb994c2f393d6830e3aca"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">types</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">ouly</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">otn_type_table</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">*</span></span><a class="headerlink" href="#_CPPv4NK4ouly3otn6writer5typesEv" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 </div>

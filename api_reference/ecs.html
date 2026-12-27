@@ -1576,7 +1576,7 @@ The function:<ul class="simple">
 </ul>
 </p>
 <p>The map supports efficient insertion, lookup, and removal operations while maintaining dense packing of the stored values.</p>
-<em>Usage Examples:</em><em id="classouly_1_1ecs_1_1map_1autotoc_md0">Basic Operations:</em><div class="highlight-default notranslate" id="classouly_1_1ecs_1_1map_1autotoc_md1"><div class="highlight"><pre><span></span><span class="n">ouly</span><span class="p">::</span><span class="n">ecs</span><span class="p">::</span><span class="nb">map</span><span class="o">&lt;&gt;</span> <span class="n">entity_map</span><span class="p">;</span>
+<em>Usage Examples:</em><em id="classouly_1_1ecs_1_1map_1autotoc_md2">Basic Operations:</em><div class="highlight-default notranslate" id="classouly_1_1ecs_1_1map_1autotoc_md3"><div class="highlight"><pre><span></span><span class="n">ouly</span><span class="p">::</span><span class="n">ecs</span><span class="p">::</span><span class="nb">map</span><span class="o">&lt;&gt;</span> <span class="n">entity_map</span><span class="p">;</span>
 <span class="n">ouly</span><span class="p">::</span><span class="n">ecs</span><span class="p">::</span><span class="n">entity</span><span class="o">&lt;&gt;</span> <span class="n">e1</span><span class="p">{</span><span class="mi">42</span><span class="p">};</span>
 <span class="n">ouly</span><span class="p">::</span><span class="n">ecs</span><span class="p">::</span><span class="n">entity</span><span class="o">&lt;&gt;</span> <span class="n">e2</span><span class="p">{</span><span class="mi">100</span><span class="p">};</span>
 
@@ -1592,7 +1592,7 @@ The function:<ul class="simple">
 <span class="n">auto</span> <span class="n">idx</span> <span class="o">=</span> <span class="n">entity_map</span><span class="p">[</span><span class="n">e1</span><span class="p">];</span>  <span class="o">//</span> <span class="n">Same</span> <span class="k">as</span> <span class="n">entity_map</span><span class="o">.</span><span class="n">key</span><span class="p">(</span><span class="n">e1</span><span class="p">)</span>
 </pre></div>
 </div>
-<em>Working with External Value Arrays:</em><div class="highlight-default notranslate" id="classouly_1_1ecs_1_1map_1autotoc_md2"><div class="highlight"><pre><span></span><span class="n">ouly</span><span class="p">::</span><span class="n">ecs</span><span class="p">::</span><span class="nb">map</span><span class="o">&lt;&gt;</span> <span class="n">entity_map</span><span class="p">;</span>
+<em>Working with External Value Arrays:</em><div class="highlight-default notranslate" id="classouly_1_1ecs_1_1map_1autotoc_md4"><div class="highlight"><pre><span></span><span class="n">ouly</span><span class="p">::</span><span class="n">ecs</span><span class="p">::</span><span class="nb">map</span><span class="o">&lt;&gt;</span> <span class="n">entity_map</span><span class="p">;</span>
 <span class="n">std</span><span class="p">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ComponentData</span><span class="o">&gt;</span> <span class="n">components</span><span class="p">;</span>
 
 <span class="o">//</span> <span class="n">Insert</span> <span class="n">entities</span> <span class="ow">and</span> <span class="n">components</span> <span class="ow">in</span> <span class="n">parallel</span>
@@ -1609,7 +1609,7 @@ The function:<ul class="simple">
 <span class="p">}</span>
 </pre></div>
 </div>
-<em>Removal with External Value Management:</em><div class="highlight-default notranslate" id="classouly_1_1ecs_1_1map_1autotoc_md3"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">Method</span> <span class="mi">1</span><span class="p">:</span> <span class="n">Manual</span> <span class="n">swap</span> <span class="p">(</span><span class="n">performance</span><span class="o">-</span><span class="n">critical</span> <span class="n">paths</span><span class="p">)</span>
+<em>Removal with External Value Management:</em><div class="highlight-default notranslate" id="classouly_1_1ecs_1_1map_1autotoc_md5"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">Method</span> <span class="mi">1</span><span class="p">:</span> <span class="n">Manual</span> <span class="n">swap</span> <span class="p">(</span><span class="n">performance</span><span class="o">-</span><span class="n">critical</span> <span class="n">paths</span><span class="p">)</span>
 <span class="n">auto</span> <span class="n">swap_idx</span> <span class="o">=</span> <span class="n">entity_map</span><span class="o">.</span><span class="n">erase_and_get_swap_index</span><span class="p">(</span><span class="n">entity_to_remove</span><span class="p">);</span>
 <span class="k">if</span> <span class="p">(</span><span class="n">swap_idx</span> <span class="o">&lt;</span> <span class="n">components</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
     <span class="n">components</span><span class="p">[</span><span class="n">swap_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">std</span><span class="p">::</span><span class="n">move</span><span class="p">(</span><span class="n">components</span><span class="o">.</span><span class="n">back</span><span class="p">());</span>
@@ -1620,7 +1620,7 @@ The function:<ul class="simple">
 <span class="n">entity_map</span><span class="o">.</span><span class="n">erase_and_swap_values</span><span class="p">(</span><span class="n">entity_to_remove</span><span class="p">,</span> <span class="n">components</span><span class="p">);</span>
 </pre></div>
 </div>
-<em>Performance Characteristics:</em><p id="classouly_1_1ecs_1_1map_1autotoc_md4"><ul class="simple">
+<em>Performance Characteristics:</em><p id="classouly_1_1ecs_1_1map_1autotoc_md6"><ul class="simple">
 <li><p>Insertion: O(1) average, O(n) worst case (sparse array growth)</p></li>
 <li><p>Lookup: O(1) average</p></li>
 <li><p>Removal: O(1)</p></li>
@@ -1628,7 +1628,7 @@ The function:<ul class="simple">
 <li><p>Memory: Sparse for entity mapping, dense for value storage</p></li>
 </ul>
 </p>
-<em>Thread Safety:</em><p id="classouly_1_1ecs_1_1map_1autotoc_md5">This class is not thread-safe. External synchronization is required for concurrent access. </p>
+<em>Thread Safety:</em><p id="classouly_1_1ecs_1_1map_1autotoc_md7">This class is not thread-safe. External synchronization is required for concurrent access. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
