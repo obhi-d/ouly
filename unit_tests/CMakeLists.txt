@@ -209,6 +209,7 @@ add_unit_test(NAME yaml_serializer FILES "yaml_input_serializer.cpp" "yaml_outpu
 add_unit_test(NAME yaml_object FILES "yaml_object.cpp" SANITIZE)
 add_unit_test(NAME yaml_runtime_type FILES "yaml_runtime_type.cpp" SANITIZE)
 add_unit_test(NAME yaml_runtime_type_convert FILES "yaml_runtime_type_convert.cpp" SANITIZE)
+add_unit_test(NAME otn FILES "otn_language.cpp" "otn_serializer.cpp" SANITIZE)
 add_unit_test(NAME pool_allocator FILES "pool_allocator.cpp" SANITIZE)
 add_unit_test(NAME object_pool FILES "object_pool.cpp" SANITIZE)
 add_unit_test(NAME linear_allocator FILES "linear_allocator.cpp" SANITIZE)
@@ -246,6 +247,15 @@ if(OULY_BUILD_BENCHMARKS)
     add_executable(bench_offset_allocators "bench_offset_allocators.cpp")
     target_link_libraries(bench_offset_allocators ouly::ouly)
     target_compile_features(bench_offset_allocators PRIVATE cxx_std_20)
+
+    add_executable(bench_text_formats "bench_text_formats.cpp")
+    target_link_libraries(
+        bench_text_formats
+        ouly::ouly
+        nanobench::nanobench
+        FastFloat::fast_float
+    )
+    target_compile_features(bench_text_formats PRIVATE cxx_std_20)
 
     target_link_libraries(
         bench_performance
