@@ -2,6 +2,7 @@
 #pragma once
 
 #include "ouly/containers/detail/indirection.hpp"
+#include "ouly/containers/detail/vector_resize.hpp"
 #include "ouly/ecs/entity.hpp"
 #include "ouly/utility/detail/vector_abstraction.hpp"
 #include "ouly/utility/optional_ref.hpp"
@@ -1224,7 +1225,7 @@ private:
       auto need = static_cast<size_type>(word_index(bit) + 1);
       if (words_.size() < need)
       {
-        words_.resize(need, 0);
+        ouly::detail::resize_filled(words_, need);
       }
     }
 
@@ -1322,7 +1323,7 @@ private:
 
     void shrink_to_fit() noexcept
     {
-      words_.shrink_to_fit();
+      ouly::detail::release_excess(words_);
     }
 
     std::vector<std::uint64_t> words_;

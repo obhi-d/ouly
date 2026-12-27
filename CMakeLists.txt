@@ -41,6 +41,7 @@ set(OULY_SOURCES
     "src/ouly/allocators/platform_memory.cpp"
     "src/ouly/allocators/ts_shared_linear_allocator.cpp"
     "src/ouly/allocators/ts_thread_local_allocator.cpp"
+    "src/ouly/containers/vector_resize.cpp"
     "src/ouly/dsl/lite_yml.cpp"
     "src/ouly/dsl/microexpr.cpp"
     "src/ouly/dsl/otn_reader.cpp"

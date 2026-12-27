@@ -2,6 +2,7 @@
 #pragma once
 
 #include "ouly/allocators/detail/custom_allocator.hpp"
+#include "ouly/containers/detail/vector_resize.hpp"
 #include "ouly/utility/config.hpp"
 #include "ouly/utility/utils.hpp"
 #include <bit>
@@ -133,7 +134,7 @@ public:
     // Free any existing allocated pages before copying
     release_pages();
 
-    items_.resize(other.items_.size(), nullptr);
+    ouly::detail::resize_filled(items_, other.items_.size());
     if constexpr (has_revision)
     {
       for (std::size_t i = 0, end = items_.size() / 2; i < end; ++i)
@@ -407,7 +408,7 @@ private:
       }
     }
     items_.clear();
-    items_.shrink_to_fit();
+    ouly::detail::release_excess(items_);
     length_  = 0;
     max_lnk_ = 0;
   }
@@ -486,7 +487,7 @@ private:
     // Pages are allocated lazily; intermediate pools an entity id skips over stay null
     if (block >= items_.size())
     {
-      items_.resize(has_revision ? block + 2 : block + 1, nullptr);
+      ouly::detail::resize_filled(items_, has_revision ? block + 2 : block + 1);
     }
 
     if (items_[block] == nullptr)
@@ -512,8 +513,8 @@ private:
 
   void set_hazard(size_type nb, hazard_type hz) noexcept
   {
-    auto block                                  = hazard_page(nb >> pool_mul);
-    auto index                                  = nb & pool_mod;
+    auto block                                      = hazard_page(nb >> pool_mul);
+    auto index                                      = nb & pool_mod;
     static_cast<hazard_type*>(items_[block])[index] = hz;
   }
 
